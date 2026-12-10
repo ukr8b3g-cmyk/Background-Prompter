@@ -59,7 +59,7 @@
       "name": "Bookstore Aisle",
       "group": "Indoor",
       "thumbnail": "bookstore_aisle.webp",
-      "text": "Bookstore aisle, Tall shelves, many books, narrow walkway, soft indoor light, quiet shop atmosphere, book spines facing a narrow passage between parallel shelves",
+      "text": "Bookstore aisle, Tall shelves, many books, narrow walkway, soft indoor light, quiet shop atmosphere, book spines along both sides of a narrow passage",
       "tags": "scenery, bookstore, bookshelf, books, aisle, indoors",
       "searchTags": [
         "書店",
@@ -378,7 +378,7 @@
       "name": "University Lecture Hall",
       "group": "Indoor",
       "thumbnail": "university_lecture_hall.webp",
-      "text": "University Lecture Hall, rows of desks, blackboard, podium, tiered seating, stepped rows of desktops descending toward the front board",
+      "text": "University Lecture Hall, rows of desks, blackboard, podium, tiered seating, tiered rows of desks, board along the front wall",
       "tags": "scenery, lecture_hall, rows_of_desks, blackboard, podium, tiered_seating",
       "searchTags": [
         "大学",
@@ -746,7 +746,7 @@
       "name": "Train Compartment",
       "group": "Indoor",
       "thumbnail": "train_compartment.webp",
-      "text": "Train Compartment, bench seats, window, small table, railcar interior, countryside view, upholstered seats facing each other beneath a shared luggage shelf",
+      "text": "Train Compartment, bench seats, window, small table, railcar interior, countryside view, upholstered bench seats on either side of the table beneath a shared luggage shelf",
       "tags": "scenery, train_compartment, bench_seats, window, small_table, railcar_interior, countryside_view",
       "searchTags": [
         "鉄道",
@@ -782,8 +782,8 @@
       "name": "Subway Platform",
       "group": "Outdoor",
       "thumbnail": "subway_platform.webp",
-      "text": "Subway Platform, train tracks, tiled columns, tactile paving, empty platform, tiled columns across the platform, rails below the platform",
-      "tags": "scenery, subway_platform, train_tracks, tiled_columns, tactile_paving, empty_platform",
+      "text": "Subway Platform, train tracks, tiled columns, tactile paving, tiled columns across the platform, rails below the platform",
+      "tags": "scenery, subway_platform, train_tracks, tiled_columns, tactile_paving",
       "searchTags": [
         "地下鉄",
         "駅",
@@ -800,7 +800,7 @@
       "name": "Rural Unmanned Station",
       "group": "Outdoor",
       "thumbnail": "rural_unmanned_station.webp",
-      "text": "Rural Unmanned Station, rural train station, platform, train tracks, countryside, station shelter, mountains, small roof over the bench, grass at the ballast edge",
+      "text": "Rural train station, platform, train tracks, countryside, station shelter, mountains, small roof over the bench, grass at the ballast edge",
       "tags": "scenery, rural_train_station, platform, train_tracks, countryside, station_shelter, mountains",
       "searchTags": [
         "鉄道",
@@ -1195,8 +1195,8 @@
       "name": "Pool Inside Water",
       "group": "Indoor",
       "thumbnail": "pool_inside_water.webp",
-      "text": "Pool Inside Water, swimming pool, underwater, pool tiles, lane markers, water surface, empty pool, shifting bands of light across pale tiles",
-      "tags": "scenery, swimming_pool, underwater, pool_tiles, lane_markers, water_surface, empty_pool",
+      "text": "Pool Inside Water, swimming pool, underwater, pool tiles, lane markers, water surface, shifting bands of light across pale tiles",
+      "tags": "scenery, swimming_pool, underwater, pool_tiles, lane_markers, water_surface",
       "searchTags": [
         "プール",
         "水中",
@@ -1347,7 +1347,7 @@
       "name": "Ferry Passenger Cabin",
       "group": "Indoor",
       "thumbnail": "ferry_passenger_cabin.webp",
-      "text": "Ferry Passenger Cabin, ferry cabin, twin beds, round window, small table, seat backs facing the bow, daylight along the row of side windows",
+      "text": "Ferry Passenger Cabin, ferry cabin, twin beds, round window, small table, seat backs near the forward bulkhead, daylight along the row of side windows",
       "tags": "scenery, ferry_cabin, twin_beds, round_window, small_table, passenger_cabin",
       "searchTags": [
         "フェリー",
@@ -1380,7 +1380,7 @@
       "name": "Island Harbor Waiting Room",
       "group": "Indoor",
       "thumbnail": "island_harbor_waiting_room.webp",
-      "text": "Island Harbor Waiting Room, benches, large windows, harbor view, ferry terminal, low island rooftops beyond the pier, lower sashes facing the pier",
+      "text": "Island Harbor Waiting Room, benches, large windows, harbor view, ferry terminal, low island rooftops beyond the pier, lower window sashes beside the pier",
       "tags": "scenery, harbor_waiting_room, benches, large_windows, harbor_view, ferry_terminal",
       "searchTags": [
         "離島",
@@ -1435,7 +1435,7 @@
       "name": "Highway Service Area",
       "group": "Japanese",
       "thumbnail": "highway_service_area.webp",
-      "text": "Japanese highway service area, eye-level daytime view, rest area building, covered walkway, vending machines, parking edge, parking bays facing the service building, picnic tables beside the forecourt",
+      "text": "Japanese highway service area, eye-level daytime view, rest area building, covered walkway, vending machines, parking edge, marked parking bays outside the service building, picnic tables beside the forecourt",
       "tags": "scenery, highway_service_area, japanese_highway_service_area, rest_area_building, covered_walkway, vending_machines, parking_edge",
       "searchTags": [
         "高速道路",
@@ -2415,8 +2415,8 @@
       "name": "Classroom",
       "group": "Indoor",
       "thumbnail": "classroom.webp",
-      "text": "Empty classroom, clean school interior, desks and blackboard, natural indoor lighting, practical everyday scene, desk rows facing a chalkboard, window light crossing the aisle",
-      "tags": "scenery, classroom, empty_classroom, school_interior, desks, blackboard",
+      "text": "School classroom interior, rows of desks, blackboard along the front wall, window light crossing the aisle",
+      "tags": "scenery, classroom, school_interior, desks",
       "searchTags": [
         "学校",
         "教室",
@@ -2845,7 +2845,7 @@
       "group": "Outdoor",
       "thumbnail": "night_street.webp",
       "text": "Night street, urban street lights, reflective pavement and evening atmosphere, low light scene, dark upper windows above the signs",
-      "tags": "scenery, night_street, wet_pavement, streetlights, cityscape, empty_street, reflections",
+      "tags": "scenery, night_street, wet_pavement, streetlights, cityscape, reflections",
       "searchTags": [
         "夜景",
         "街路",
@@ -2860,7 +2860,7 @@
       "name": "Industrial Street",
       "group": "Indoor",
       "thumbnail": "industrial_street.webp",
-      "text": "Industrial street, warehouse exterior, loading doors and concrete walls, neutral daylight, practical location, loading bays facing the roadway, steel shutters between concrete columns",
+      "text": "Industrial street, warehouse exterior, loading doors and concrete walls, neutral daylight, practical location, loading bays along the roadway, steel shutters between concrete columns",
       "tags": "scenery, industrial_street, warehouse_exterior, loading_doors, concrete_walls, location",
       "searchTags": [
         "工業地帯",
@@ -2959,8 +2959,8 @@
       "name": "School Hallway",
       "group": "Japanese",
       "thumbnail": "school_hallway.webp",
-      "text": "Japanese school hallway after school, Classroom doors, lockers, windows with soft afternoon light, quiet empty corridor atmosphere, classroom windows opposite the doors, floor seams along the corridor",
-      "tags": "scenery, school_hallway, japanese_school_hallway_after, classroom_doors, lockers, windows, empty_corridor",
+      "text": "Japanese school hallway after school, Classroom doors, lockers, windows with soft afternoon light, quiet school corridor, classroom windows opposite the doors, floor seams along the corridor",
+      "tags": "scenery, school_hallway, japanese_school_hallway_after, classroom_doors, lockers, windows",
       "searchTags": [
         "学校",
         "廊下",
@@ -3256,8 +3256,8 @@
       "name": "Abandoned Building",
       "group": "Outdoor",
       "thumbnail": "abandoned_building.webp",
-      "text": "Abandoned building, cracked walls, broken windows, dusty floor, quiet ruined atmosphere, broken plaster at the base of the wall",
-      "tags": "scenery, abandoned_building, cracked_walls, broken_windows, dusty_floor, ruined",
+      "text": "Weathered building, cracked walls, broken windows, dusty floor, quiet ruined atmosphere, broken plaster at the base of the wall",
+      "tags": "scenery, weathered_building, cracked_walls, broken_windows, dusty_floor, ruined",
       "searchTags": [
         "廃墟",
         "建物",
@@ -3272,8 +3272,8 @@
       "name": "Ruins Interior",
       "group": "Indoor",
       "thumbnail": "ruins_interior.webp",
-      "text": "Ruined interior, weathered walls, debris, aged concrete, dramatic abandoned space, stone fragments beneath open arches",
-      "tags": "scenery, ruins_interior, ruined_interior, weathered_walls, debris, aged_concrete, abandoned_space",
+      "text": "Ruined interior, weathered walls, debris, aged concrete, ruined interior, stone fragments beneath open arches",
+      "tags": "scenery, ruins_interior, ruined_interior, weathered_walls, debris, aged_concrete",
       "searchTags": [
         "遺跡",
         "室内",
@@ -3288,8 +3288,8 @@
       "name": "Old Warehouse",
       "group": "Indoor",
       "thumbnail": "old_warehouse.webp",
-      "text": "Old warehouse, large empty space, concrete floor, metal beams, dim industrial atmosphere, tall loading doors between timber supports",
-      "tags": "scenery, old_warehouse, large_empty_space, concrete_floor, metal_beams, industrial",
+      "text": "Old warehouse, open floor area, concrete floor, metal beams, dim industrial atmosphere, tall loading doors between timber supports",
+      "tags": "scenery, old_warehouse, open_floor_area, concrete_floor, metal_beams, industrial",
       "searchTags": [
         "古倉庫",
         "保管庫",
@@ -3513,7 +3513,7 @@
       "group": "Indoor",
       "thumbnail": "dance_studio.webp",
       "text": "Dance studio, mirror wall, wooden floor, practice room lighting, seams across the smooth practice floor",
-      "tags": "scenery, dance_studio, mirror_wall, wooden_floor, ballet_barre, windows, empty_room",
+      "tags": "scenery, dance_studio, mirror_wall, wooden_floor, ballet_barre, windows",
       "searchTags": [
         "ダンス",
         "練習場",
@@ -3529,7 +3529,7 @@
       "group": "Indoor",
       "thumbnail": "studio_plain.webp",
       "text": "plain neutral studio, seamless matte backdrop above a smooth floor, soft shadow at the curved base",
-      "tags": "scenery, photography_studio, white_wall, studio_backdrop, empty_room, concrete_floor",
+      "tags": "scenery, photography_studio, white_wall, studio_backdrop, concrete_floor",
       "searchTags": [
         "撮影",
         "無地背景",
@@ -3740,8 +3740,8 @@
       "name": "Painting Classroom",
       "group": "Indoor",
       "thumbnail": "painting_classroom.webp",
-      "text": "Painting classroom, Easels, art supplies and canvases around, Empty small platform and plain stool in the center, easels around the worktables, paint jars against the window ledge",
-      "tags": "scenery, painting_classroom, easels, art_supplies, canvases_around, empty_small_platform, plain_stool_center",
+      "text": "Painting classroom, Easels, art supplies and canvases around, small platform with a plain stool, easels around the worktables, paint jars against the window ledge",
+      "tags": "scenery, painting_classroom, easels, art_supplies, canvases_around, small_platform, plain_stool_center",
       "searchTags": [
         "絵画",
         "美術教室",
@@ -3875,7 +3875,7 @@
       "name": "Hair Salon",
       "group": "Japanese",
       "thumbnail": "hair_salon.webp",
-      "text": "Japanese hair salon, Styling chairs, large mirrors, shampoo station, clean shelves, hair tools, bright salon lighting, mirrors above individual workstations, chairs facing the narrow counters",
+      "text": "Japanese hair salon, Styling chairs, large mirrors, shampoo station, clean shelves, hair tools, bright salon lighting, mirrors above individual workstations, salon chairs beside narrow counters",
       "tags": "scenery, hair_salon, japanese_hair_salon, styling_chairs, large_mirrors, shampoo_station, shelves, hair_tools",
       "searchTags": [
         "美容室",
@@ -4194,7 +4194,7 @@
       "name": "Movie Theater Seats",
       "group": "Indoor",
       "thumbnail": "movie_theater_seats.webp",
-      "text": "cinema auditorium at seat level, empty chair backs facing the near aisle, armrests with recessed cupholders, rows of seats disappearing into the darker part of the room, low aisle lights beside the steps",
+      "text": "cinema auditorium at seat level, rows of seat backs beside the aisle, armrests with recessed cupholders, rows of seats disappearing into the darker part of the room, low aisle lights beside the steps",
       "tags": "scenery, movie_theater_seats, movie_theater_seat, armrests, cup_holders, auditorium",
       "searchTags": [
         "映画館",
@@ -4474,7 +4474,7 @@
       "name": "Interrogation Room",
       "group": "Japanese",
       "thumbnail": "interrogation_room.webp",
-      "text": "Old Japanese police drama interrogation room, Small plain table with a desk lamp and a bowl of katsudon, two metal folding chairs facing each other, bare concrete walls, harsh dim light, a bare tabletop under a fixed lamp, plain walls around it, metal chair legs against the floor",
+      "text": "Old Japanese police drama interrogation room, Small plain table with a desk lamp and a bowl of katsudon, a pair of metal folding chairs on either side of the table, bare concrete walls, harsh dim light, a bare tabletop under a fixed lamp, plain walls around it, metal chair legs against the floor",
       "tags": "scenery, interrogation_room, old_japanese_police_drama, small_plain_table, desk_lamp, bowl_katsudon, two_metal_folding_chairs, bare_concrete_walls",
       "searchTags": [
         "取調室",
@@ -4590,8 +4590,8 @@
       "name": "Concert Hall Piano",
       "group": "Indoor",
       "thumbnail": "concert_hall_piano.webp",
-      "text": "Concert hall grand piano seat, Close view of a grand piano and piano bench on stage, polished floor, warm stage lights, empty audience seats behind, light along the polished piano lid, rows of seats beyond the apron",
-      "tags": "scenery, concert_hall_piano, concert_hall_grand_piano, grand_piano, piano_bench_stage, polished_floor, stage_lights, empty_audience_seats",
+      "text": "Concert hall grand piano seat, Close view of a grand piano and piano bench on stage, polished floor, warm stage lights, rows of auditorium seats beyond the stage, light along the polished piano lid, rows of seats beyond the apron",
+      "tags": "scenery, concert_hall_piano, concert_hall_grand_piano, grand_piano, piano_bench_stage, polished_floor, stage_lights, auditorium_seats",
       "searchTags": [
         "演奏会",
         "ピアノ",
@@ -4623,7 +4623,7 @@
       "name": "Station Stairs Escalator",
       "group": "Japanese",
       "thumbnail": "station_stairs_escalator.webp",
-      "text": "Japanese station stairs and escalator, Close view of stairs beside an escalator, handrails, tiled walls, station lighting, commuter flow atmosphere, parallel handrails along the incline, floor tiles at the landing",
+      "text": "Japanese station stairs and escalator, Close view of stairs beside an escalator, handrails, tiled walls, station lighting, parallel handrails along the incline, floor tiles at the landing",
       "tags": "scenery, station_stairs_escalator, japanese_station_stairs, escalator, stairs, handrails, tiled_walls",
       "searchTags": [
         "駅",
@@ -4704,7 +4704,7 @@
       "name": "Meeting Room",
       "group": "Indoor",
       "thumbnail": "meeting_room.webp",
-      "text": "Modern meeting room, Large conference table, chairs, wall monitor, whiteboard, glass partitions, clean office lighting, table edges aligned toward the presentation screen",
+      "text": "Modern meeting room, Large conference table, chairs, wall monitor, whiteboard, glass partitions, clean office lighting, conference table and a presentation screen on the end wall",
       "tags": "scenery, meeting_room, modern_meeting_room, large_conference_table, chairs, wall_monitor, whiteboard, glass_partitions",
       "searchTags": [
         "会社",
@@ -4720,7 +4720,7 @@
       "name": "Record Shop",
       "group": "Indoor",
       "thumbnail": "record_shop.webp",
-      "text": "Record shop interior, Rows of vinyl bins, album shelves with unreadable covers, listening counter, posters, warm indie shop atmosphere, sleeves facing outward in open bins, album dividers above the rows",
+      "text": "Record shop interior, Rows of vinyl bins, album shelves with unreadable covers, listening counter, posters, warm indie shop atmosphere, record sleeves on display in open bins, album dividers above the rows",
       "tags": "scenery, record_shop, record_shop_interior, rows_vinyl_bins, album_shelves, unreadable_covers, listening_counter, indie_shop",
       "searchTags": [
         "レコード店",
@@ -4769,7 +4769,7 @@
       "name": "Gyudon Counter",
       "group": "Japanese",
       "thumbnail": "gyudon_counter.webp",
-      "text": "Japanese gyudon chain restaurant interior, Eye-level view centered on a long counter, stools, kitchen area behind, menu boards, condiment jars along the ledge, short stools facing the serving counter",
+      "text": "Japanese gyudon chain restaurant interior, Eye-level view centered on a long counter, stools, kitchen area behind, menu boards, condiment jars along the ledge, short stools along the serving counter",
       "tags": "scenery, gyudon_counter, japanese_gyudon_chain_restaurant, stools, kitchen_area",
       "searchTags": [
         "牛丼屋",
@@ -4868,7 +4868,7 @@
       "name": "Coin Locker Room",
       "group": "Indoor",
       "thumbnail": "coin_locker_room.webp",
-      "text": "Coin locker room, close eye-level view, rows of metal locker doors, key slots, tiled floor, practical station lighting, stacked metal compartments facing a narrow aisle, keyholes beside each latch",
+      "text": "Coin locker room, close eye-level view, rows of metal locker doors, key slots, tiled floor, practical station lighting, stacked metal locker compartments along a narrow aisle, keyholes beside each latch",
       "tags": "scenery, coin_locker_room, rows_metal_locker_doors, key_slots, tiled_floor",
       "searchTags": [
         "コインロッカー",
@@ -5001,7 +5001,7 @@
       "name": "Retro Racing Arcade Game Row",
       "group": "Outdoor",
       "thumbnail": "retro_racing_arcade_game_row.webp",
-      "text": "Retro racing arcade game row, close eye-level view, car racing cabinets, steering wheels and seats, older game center atmosphere, steering wheels below recessed screens, molded seats facing the cabinets",
+      "text": "Retro racing arcade game row, close eye-level view, car racing cabinets, steering wheels and seats, older game center atmosphere, steering wheels below recessed screens, molded seats in front of the cabinets",
       "tags": "scenery, retro_racing_arcade_game, car_racing_cabinets, steering_wheels, seats, older_game_center",
       "searchTags": [
         "レトロゲーム",
@@ -5188,7 +5188,7 @@
       "name": "Japanese Train Interior",
       "group": "Japanese",
       "thumbnail": "japanese_train_interior.webp",
-      "text": "Japanese train interior, blue bench seats, hand straps, large windows, clean commuter rail car, soft daylight, strap loops above facing benches, route panels over paired doors",
+      "text": "Japanese train interior, blue bench seats, hand straps, large windows, clean commuter rail car, soft daylight, strap loops above bench seats along both sides of the aisle, route panels over paired doors",
       "tags": "scenery, japanese_train_interior, blue_bench_seats, hand_straps, large_windows, commuter_rail_car",
       "searchTags": [
         "日本",
@@ -5206,8 +5206,8 @@
       "name": "Subway Car Interior",
       "group": "Indoor",
       "thumbnail": "subway_car_interior.webp",
-      "text": "Subway car interior, metal doors and poles, empty bench seats, fluorescent transit lighting, clean urban train atmosphere, stainless poles between seats, dark tunnel outside the door windows",
-      "tags": "scenery, subway_car_interior, metal_doors, poles, empty_bench_seats, urban_train",
+      "text": "Subway car interior, metal doors and poles, bench seats, fluorescent transit lighting, clean urban train atmosphere, stainless poles between seats, dark tunnel outside the door windows",
+      "tags": "scenery, subway_car_interior, metal_doors, poles, bench_seats, urban_train",
       "searchTags": [
         "地下鉄",
         "車内",
@@ -5256,8 +5256,8 @@
       "name": "Desert Highway",
       "group": "Outdoor",
       "thumbnail": "desert_highway.webp",
-      "text": "Desert highway, long empty asphalt road, desert scrub, distant mountains, wide open sky, bright dry daylight, road markings narrowing toward the horizon, low scrub on the sandy shoulder",
-      "tags": "scenery, desert_highway, long_empty_asphalt_road, desert_scrub, distant_mountains, wide_open_sky",
+      "text": "Desert highway, long stretch of asphalt, desert scrub, distant mountains, wide open sky, bright dry daylight, road markings narrowing toward the horizon, low scrub on the sandy shoulder",
+      "tags": "scenery, desert_highway, asphalt_road, desert_scrub, distant_mountains, wide_open_sky",
       "searchTags": [
         "砂漠",
         "幹線道路",
@@ -5356,8 +5356,8 @@
       "name": "Abandoned Subway Platform",
       "group": "Outdoor",
       "thumbnail": "abandoned_subway_platform.webp",
-      "text": "Abandoned subway platform, cracked platform floor, dark tunnel entrance, broken signs, old benches, decayed underground station, discolored platform tiles at the warning line, dark rails beyond",
-      "tags": "scenery, abandoned_subway_platform, cracked_platform_floor, tunnel_entrance, broken_signs, old_benches, decayed_underground_station",
+      "text": "Weathered subway platform, cracked platform floor, dark tunnel entrance, broken signs, old benches, decayed underground station, discolored platform tiles at the warning line, dark rails beyond",
+      "tags": "scenery, weathered_subway_platform, cracked_platform_floor, tunnel_entrance, broken_signs, old_benches, decayed_underground_station",
       "searchTags": [
         "廃駅",
         "地下鉄",
@@ -6175,8 +6175,8 @@
       "name": "Liminal Pool Room",
       "group": "Indoor",
       "thumbnail": "liminal_pool_room.webp",
-      "text": "Liminal pool room, tiled indoor pool, shallow water, columns, empty walkways, strange quiet pool facility, tiled waterline disappearing around the corner, pale reflections beneath the arches",
-      "tags": "scenery, liminal_pool_room, tiled_indoor_pool, shallow_water, columns, empty_walkways, strange_quiet_pool_facility",
+      "text": "Liminal pool room, tiled indoor pool, shallow water, columns, tiled walkways, strange quiet pool facility, tiled waterline disappearing around the corner, pale reflections beneath the arches",
+      "tags": "scenery, liminal_pool_room, tiled_indoor_pool, shallow_water, columns, tiled_walkways, strange_quiet_pool_facility",
       "searchTags": [
         "異空間",
         "屋内プール",
@@ -6442,8 +6442,8 @@
       "name": "Post Apocalyptic Convenience Store",
       "group": "Fantasy & Sci-Fi",
       "thumbnail": "post_apocalyptic_convenience_store.webp",
-      "text": "Post apocalyptic convenience store, broken shelves, scattered products, damaged counter, cracked windows, abandoned store interior, dented shelves beside a damaged checkout, debris along the broken threshold",
-      "tags": "scenery, post_apocalyptic_convenience_store, broken_shelves, scattered_products, damaged_counter, cracked_windows, abandoned_store_interior",
+      "text": "Post apocalyptic convenience store, broken shelves, scattered products, damaged counter, cracked windows, damaged store interior, dented shelves beside a damaged checkout, debris along the broken threshold",
+      "tags": "scenery, post_apocalyptic_convenience_store, broken_shelves, scattered_products, damaged_counter, cracked_windows, damaged_store_interior",
       "searchTags": [
         "終末世界",
         "コンビニ",
@@ -6895,7 +6895,7 @@
       "name": "Toy Store Aisle",
       "group": "Indoor",
       "thumbnail": "toy_store_aisle.webp",
-      "text": "Toy store aisle, toy shelves, boxed toys, character goods display, colorful product racks, retail store interior, boxed toys facing the aisle, bright shelf labels at different heights",
+      "text": "Toy store aisle, toy shelves, boxed toys, character goods display, colorful product racks, retail store interior, boxed toys on shelves along the aisle, bright shelf labels at different heights",
       "tags": "scenery, toy_store_aisle, toy_shelves, boxed_toys, character_goods_display, colorful_product_racks, retail_store_interior",
       "searchTags": [
         "玩具店",
@@ -7015,7 +7015,7 @@
       "name": "Wedding Dress Fitting Room",
       "group": "Indoor",
       "thumbnail": "wedding_dress_fitting_room.webp",
-      "text": "Wedding dress fitting room, full-length mirrors, raised fitting platform, curtain partition, racks of wedding dresses, fitting bench, bridal boutique interior, long mirror panels facing the fitting platform, soft fabric across the doorway",
+      "text": "Wedding dress fitting room, full-length mirrors, raised fitting platform, curtain partition, racks of wedding dresses, fitting bench, bridal boutique interior, long mirror panels beside the fitting platform, soft fabric across the doorway",
       "tags": "scenery, wedding_dress_fitting_room, full_length_mirrors, raised_fitting_platform, curtain_partition, racks_wedding_dresses, fitting_bench, bridal_boutique_interior",
       "searchTags": [
         "婚礼",
@@ -7147,7 +7147,7 @@
       "name": "Cafe Window Counter",
       "group": "Indoor",
       "thumbnail": "cafe_window_counter.webp",
-      "text": "Cafe window counter, wood counter facing tall cafe windows, stools, street view, compact coffee shop interior, a long narrow ledge beneath the glazing, stools overlooking the street",
+      "text": "Cafe window counter, wood counter beside tall cafe windows, stools, street view, compact coffee shop interior, a long narrow ledge beneath the glazing, stools overlooking the street",
       "tags": "scenery, cafe_window_counter, wood_counter, stools, street_view, coffee_shop_interior",
       "searchTags": [
         "カフェ",
@@ -7196,8 +7196,8 @@
       "name": "Compact Launch Crew Cabin",
       "group": "Fantasy & Sci-Fi",
       "thumbnail": "compact_launch_crew_cabin.webp",
-      "text": "Compact launch spacecraft crew cabin, extremely narrow two-person capsule, contoured seats, dense control panels, harnesses, small round window, modern spaceflight interior, contoured seat shells between equipment panels, harness buckles against the upholstery",
-      "tags": "scenery, compact_launch_crew_cabin, launch_spacecraft_crew, extremely_narrow_two_capsule, contoured_seats, dense_control_panels, harnesses, small_round_window",
+      "text": "Compact launch spacecraft crew cabin, narrow capsule interior, contoured seats, dense control panels, harnesses, small round window, modern spaceflight interior, contoured seat shells between equipment panels, harness buckles against the upholstery",
+      "tags": "scenery, compact_launch_crew_cabin, launch_spacecraft_crew, narrow_capsule_interior, contoured_seats, dense_control_panels, harnesses, small_round_window",
       "searchTags": [
         "宇宙船",
         "乗員区画",
@@ -7318,7 +7318,7 @@
       "name": "Ferris Wheel Cabin",
       "group": "Indoor",
       "thumbnail": "ferris_wheel_cabin.webp",
-      "text": "Ferris wheel cabin interior, compact glass gondola, facing bench seats, city view far below, metal frame, sightseeing ride interior, curved window frame above the bench, wheel spokes outside the cabin",
+      "text": "Ferris wheel cabin interior, compact glass gondola, bench seats on opposite sides of the cabin, city view far below, metal frame, sightseeing ride interior, curved window frame above the bench, wheel spokes outside the cabin",
       "tags": "scenery, ferris_wheel_cabin, ferris_wheel_cabin_interior, glass_gondola, bench_seats, city_view, metal_frame, sightseeing_ride_interior",
       "searchTags": [
         "観覧車",
@@ -7566,8 +7566,8 @@
       "name": "Lunar Lander Cockpit",
       "group": "Fantasy & Sci-Fi",
       "thumbnail": "lunar_lander_cockpit.webp",
-      "text": "Lunar lander cockpit, compact angular control cabin, pilot seats, forward windows looking at lunar surface, instrument panels, moon landing spacecraft interior, dense switch panels around the forward windows, restraint straps at the seats",
-      "tags": "scenery, lunar_lander_cockpit, angular_control_cabin, pilot_seats, forward_windows_looking_lunar, instrument_panels, moon_landing_spacecraft_interior",
+      "text": "Lunar lander cockpit, compact angular control cabin, pilot seats, lunar surface beyond the forward windows, instrument panels, moon landing spacecraft interior, dense switch panels around the forward windows, restraint straps at the seats",
+      "tags": "scenery, lunar_lander_cockpit, angular_control_cabin, pilot_seats, lunar_surface, instrument_panels, moon_landing_spacecraft_interior",
       "searchTags": [
         "月着陸船",
         "操縦席",
@@ -8065,8 +8065,8 @@
       "name": "Small Fishing Boat Wheelhouse",
       "group": "Outdoor",
       "thumbnail": "small_fishing_boat_wheelhouse.webp",
-      "text": "Small fishing boat wheelhouse, compact wheelhouse, steering wheel, navigation equipment, windows looking over harbor water, chart ledge beneath the windscreen, small compass above the helm",
-      "tags": "scenery, small_fishing_boat_wheelhouse, wheelhouse, steering_wheel, navigation_equipment, windows_looking_over_harbor",
+      "text": "Small fishing boat wheelhouse, compact wheelhouse, steering wheel, navigation equipment, harbor water beyond the windows, chart ledge beneath the windscreen, small compass above the helm",
+      "tags": "scenery, small_fishing_boat_wheelhouse, wheelhouse, steering_wheel, navigation_equipment, harbor_water",
       "searchTags": [
         "漁船",
         "操舵室",
@@ -8220,8 +8220,8 @@
       "name": "Two Person Radio Recording Booth",
       "group": "Indoor",
       "thumbnail": "two_person_radio_recording_booth.webp",
-      "text": "Two-person radio recording booth, narrow soundproof studio, two microphones on a shared desk, two chairs facing each other, headphones, acoustic foam panels, compact radio broadcast setup, microphone arms facing across the desk, cable sockets below the studio window",
-      "tags": "scenery, two_radio_recording_booth, narrow_soundproof_studio, two_microphones_shared_desk, two_chairs, headphones, acoustic_foam_panels, radio_broadcast_setup",
+      "text": "Radio recording booth, narrow soundproof studio, two microphones on a shared desk, chairs on either side of the desk, headphones, acoustic foam panels, compact radio broadcast setup, microphone arms mounted on desk edges, cable sockets below the studio window",
+      "tags": "scenery, radio_recording_booth, narrow_soundproof_studio, two_microphones_shared_desk, two_chairs, headphones, acoustic_foam_panels, radio_broadcast_setup",
       "searchTags": [
         "ラジオ",
         "録音ブース",
@@ -8236,8 +8236,8 @@
       "name": "Underwater Habitat Living Room",
       "group": "Fantasy & Sci-Fi",
       "thumbnail": "underwater_habitat_living_room.webp",
-      "text": "Underwater habitat living room, submerged residence, panoramic windows looking into blue ocean water, built-in sofa, compact modern furnishings, visible fish and reef outside, ocean light beyond a thick viewport, curved wall panels around the seating",
-      "tags": "scenery, underwater_habitat_living_room, submerged_residence, panoramic_windows_looking_into, built_sofa, modern_furnishings, visible_fish, reef_outside",
+      "text": "Underwater habitat living room, submerged residence, blue ocean water beyond the panoramic windows, built-in sofa, compact modern furnishings, visible fish and reef outside, ocean light beyond a thick viewport, curved wall panels around the seating",
+      "tags": "scenery, underwater_habitat_living_room, submerged_residence, panoramic_windows, built_sofa, modern_furnishings, visible_fish, reef_outside",
       "searchTags": [
         "海底",
         "居住区",
@@ -8607,7 +8607,7 @@
       "name": "Bubble Disco Fan Dance Stage",
       "group": "Japanese",
       "thumbnail": "bubble_disco_fan_dance_stage.webp",
-      "text": "Japanese bubble-era disco floor facing a low stage, colorful feather fans, mirrored panels, spotlights, late 1980s to early 1990s, folded feather fans resting beside the platform, bands of colored light along the stage lip, a mirrored strip beneath the stage",
+      "text": "Japanese bubble-era disco floor beside a low stage, colorful feather fans, mirrored panels, spotlights, late 1980s to early 1990s, folded feather fans resting beside the platform, bands of colored light along the stage lip, a mirrored strip beneath the stage",
       "tags": "scenery, bubble_disco_fan_dance, japanese_bubble_era_disco, colorful_feather_fans, mirrored_panels, spotlights, late_1980s_early_1990s",
       "searchTags": [
         "バブル期",
@@ -8702,7 +8702,7 @@
       "name": "Bubble Luxury Apartment Entrance",
       "group": "Japanese",
       "thumbnail": "bubble_luxury_apartment_entrance.webp",
-      "text": "Late-1980s to early-1990s Japanese upscale condominium entrance, polished stone, brass mailboxes, dark wood, mirrored elevator doors, potted plants, period residents, stone entrance surround and polished mailboxes, recessed lighting along the vestibule",
+      "text": "Late-1980s to early-1990s Japanese upscale condominium entrance, polished stone, brass mailboxes, dark wood, mirrored elevator doors, potted plants, stone entrance surround and polished mailboxes, recessed lighting along the vestibule",
       "tags": "scenery, bubble_luxury_apartment_entrance, late_1980s_early_1990s, polished_stone, brass_mailboxes, wood, mirrored_elevator_doors, potted_plants",
       "searchTags": [
         "バブル期",
@@ -8740,7 +8740,7 @@
       "name": "Bubble Sports Car Interior Driver View",
       "group": "Indoor",
       "thumbnail": "bubble_sports_car_interior_driver_view.webp",
-      "text": "Late-1980s to early-1990s sports car interior, view from the driver seat toward the empty passenger seat, analog dashboard, period steering wheel, bucket seats, city lights outside, analog gauge needles under a curved binnacle, dashboard lights against the side glass",
+      "text": "Late-1980s to early-1990s sports car interior, driver-seat view across the cabin, passenger seat, analog dashboard, period steering wheel, bucket seats, city lights outside, analog gauge needles under a curved binnacle, dashboard lights against the side glass",
       "tags": "scenery, bubble_sports_car_interior, late_1980s_early_1990s, analog_dashboard, period_steering_wheel, bucket_seats",
       "searchTags": [
         "バブル期",
@@ -8807,7 +8807,7 @@
       "name": "Comic Market Ariake Hall Crowd",
       "group": "Indoor",
       "thumbnail": "comic_market_ariake_hall_crowd.webp",
-      "text": "Ariake comics convention hall, huge exhibition hall filled across most of the frame with many rows of simple folding tables and numerous small vendor booths, white tablecloths, display boards and printed art, dense orderly aisles, typical busy doujin market atmosphere, central aisle, white cloths hanging over the table edges, small stands holding sample booklets, steel roof trusses high above the intersecting aisles",
+      "text": "Ariake comics convention hall, huge exhibition hall filled across most of the frame with many rows of simple folding tables and numerous small vendor booths, white tablecloths, display boards and printed art, dense orderly aisles, central aisle, white cloths hanging over the table edges, small stands holding sample booklets, steel roof trusses high above the intersecting aisles",
       "tags": "scenery, comic_market_ariake_hall, ariake_comics_convention_hall, huge_exhibition_hall_filled, many_rows_simple_folding, numerous_small_vendor_booths, white_tablecloths, display_boards",
       "searchTags": [
         "コミケ",
@@ -8824,7 +8824,7 @@
       "name": "Convenience Store Youth Gathering",
       "group": "Indoor",
       "thumbnail": "convenience_store_youth_gathering.webp",
-      "text": "Japanese convenience store forecourt after dark, bright entrance beside a long plate-glass shop window, low curb and a strip of bare asphalt outside, empty drink crates tucked against a service door, road markings just outside the pool of light",
+      "text": "Japanese convenience store forecourt after dark, bright entrance beside a long plate-glass shop window, low curb and a strip of bare asphalt outside, drink crates tucked against a service door, road markings just outside the pool of light",
       "tags": "scenery, convenience_store_forecourt, store_windows, parking_stops, asphalt",
       "searchTags": [
         "コンビニ",
@@ -8976,8 +8976,8 @@
       "name": "Edo Machibugyo Courtroom Upper Dais",
       "group": "Japanese",
       "thumbnail": "edo_machibugyo_courtroom_upper_dais.webp",
-      "text": "Edo-period town magistrate office courtroom, empty raised official dais, folding screen, white gravel court beyond the veranda, open central floor, raised timber floor beyond the gravel, dividing sill beneath the magistrate's position, side ledges for brushes and papers",
-      "tags": "scenery, edo_machibugyo_courtroom_upper, edo_period_town_magistrate, empty_raised_official_dais, folding_screen, white_gravel_court",
+      "text": "Edo-period town magistrate office courtroom, raised official dais, folding screen, white gravel court beyond the veranda, open central floor, raised timber floor beyond the gravel, dividing sill beneath the magistrate's position, side ledges for brushes and papers",
+      "tags": "scenery, edo_machibugyo_courtroom_upper, edo_period_town_magistrate, raised_official_dais, folding_screen, white_gravel_court",
       "searchTags": [
         "江戸時代",
         "町奉行所",
@@ -8994,7 +8994,7 @@
       "name": "Edo Machibugyo Shirasu Gravel Court",
       "group": "Japanese",
       "thumbnail": "edo_machibugyo_shirasu_gravel_court.webp",
-      "text": "Edo-period town magistrate office shirasu, wooden veranda and raised courtroom, empty central gravel area, raked gravel lines meeting the veranda edge, carefully swept stones beneath the sill",
+      "text": "Edo-period town magistrate office shirasu, wooden veranda and raised courtroom, raked gravel court, raked gravel lines meeting the veranda edge, carefully swept stones beneath the sill",
       "tags": "scenery, edo_machibugyo_shirasu_gravel, edo_period_town_magistrate, wooden_veranda, raised_courtroom",
       "searchTags": [
         "江戸時代",
@@ -9488,7 +9488,7 @@
       "name": "Mongolian Ger Grassland Exterior",
       "group": "Outdoor",
       "thumbnail": "mongolian_ger_grassland_exterior.webp",
-      "text": "Traditional Mongolian ger on open grassland, white round felt tent, wooden doorway, expansive steppe and low hills, felt cover drawn around the lattice frame, low doorway facing open grassland, hoofprints near the doorway",
+      "text": "Traditional Mongolian ger on open grassland, white round felt tent, wooden doorway, expansive steppe and low hills, felt cover drawn around the lattice frame, low doorway with open grassland beyond, hoofprints near the doorway",
       "tags": "scenery, mongolian_ger_grassland_exterior, traditional_mongolian_ger_open, white_round_felt_tent, wooden_doorway, horses, expansive_steppe",
       "searchTags": [
         "モンゴル",
@@ -9840,7 +9840,7 @@
       "name": "Rural Japanese Main Street",
       "group": "Japanese",
       "thumbnail": "rural_japanese_main_street.webp",
-      "text": "Short Japanese rural town main street, modest two-lane road, low-rise independent rental video store, small bookstore, minor local family restaurant, small parking lots, utility poles, aging storefronts, distant fields and low hills, shallow drainage channels beside the road, wooden shop shutters facing the pavement, shallow parking bays before the shops",
+      "text": "Short Japanese rural town main street, modest two-lane road, low-rise independent rental video store, small bookstore, minor local family restaurant, small parking lots, utility poles, aging storefronts, distant fields and low hills, shallow drainage channels beside the road, wooden shop shutters along the pavement, shallow parking bays before the shops",
       "tags": "scenery, rural_japanese_street, short_japanese_rural_town, modest_two_lane_road, low_rise_independent_rental, small_bookstore, minor_local_family_restaurant, small_parking_lots",
       "searchTags": [
         "地方",
@@ -10915,7 +10915,7 @@
       "name": "Ise Pilgrim Reception Room",
       "group": "Japanese",
       "thumbnail": "edo_ise_onshi.webp",
-      "text": "the reception room of an onshi house in Edo-period Ise, a broad tatami room facing a small courtyard, low lacquer meal trays by the sliding partitions, shallow entry boards beneath a broad roof, paper lantern beside the timber doorway",
+      "text": "the reception room of an onshi house in Edo-period Ise, a broad tatami room beside a small courtyard, low lacquer meal trays by the sliding partitions, shallow entry boards beneath a broad roof, paper lantern beside the timber doorway",
       "tags": "scenery, edo_period, ise, onshi_house, reception_room",
       "promptFormat": "comma",
       "searchTags": [
@@ -12727,7 +12727,7 @@
       "name": "JNR express box seats",
       "group": "Japanese",
       "thumbnail": "jnr_express_box_seats.webp",
-      "text": "Japan in the 1960s, JNR express box seats, opposing blue moquette benches, small window table and metal luggage rack in a long distance coach, wood-trimmed window between facing seats, luggage net along the carriage wall",
+      "text": "Japan in the 1960s, JNR express box seats, opposing blue moquette benches, small window table and metal luggage rack in a long distance coach, wood-trimmed window between the bench seats, luggage net along the carriage wall",
       "tags": "scenery, box_seats, moquette, luggage_rack",
       "promptFormat": "comma",
       "searchTags": [
@@ -13343,7 +13343,7 @@
       "name": "Sand dune crest",
       "group": "Outdoor",
       "thumbnail": "sand_dune_crest.webp",
-      "text": "Sand dune crest, sharp crest between sunlit sand and a cool lee slope, fine wind ripples, empty horizon, fine ripple marks crossing the crest, sharp ridge against the horizon",
+      "text": "Sand dune crest, sharp crest between sunlit sand and a cool lee slope, fine wind ripples, distant horizon, fine ripple marks crossing the crest, sharp ridge against the horizon",
       "tags": "scenery, dune_crest, sand_ripples, lee_slope",
       "promptFormat": "comma",
       "searchTags": [
@@ -14011,8 +14011,8 @@
       "name": "Abandoned ward call station",
       "group": "Fantasy & Sci-Fi",
       "thumbnail": "abandoned_ward_call_station.webp",
-      "text": "Abandoned ward call station, corroded mechanical call board in a deserted ward, peeling institutional paint, dark bed bays, curled sheets of paper below the station window",
-      "tags": "scenery, ward_call_board, derelict_ward, peeling_paint",
+      "text": "Weathered ward call station, corroded mechanical call board in a hospital ward with cracked walls, peeling institutional paint, dark bed bays, curled sheets of paper below the station window",
+      "tags": "scenery, ward_call_board, weathered_hospital_ward, peeling_paint",
       "promptFormat": "comma",
       "searchTags": [
         "閉鎖病棟の呼出盤",
@@ -14094,7 +14094,7 @@
       "name": "Steam locomotive roundhouse",
       "group": "Indoor",
       "thumbnail": "steam_locomotive_roundhouse.webp",
-      "text": "Steam locomotive roundhouse, radial brick engine bays facing an open turntable pit, soot black roof trusses, dark smoke marks above the engine bays",
+      "text": "Steam locomotive roundhouse, radial brick engine bays around an open turntable pit, soot black roof trusses, dark smoke marks above the engine bays",
       "tags": "scenery, roundhouse, turntable_pit, engine_bays",
       "promptFormat": "comma",
       "searchTags": [
@@ -14210,7 +14210,7 @@
       "name": "Heian palace pond garden",
       "group": "Japanese",
       "thumbnail": "heian_palace_pond_garden.webp",
-      "text": "Heian palace pond garden, shinden residence veranda facing a pond, covered timber corridor, pale gravel forecourt, pond reflections below the open veranda",
+      "text": "Heian palace pond garden, shinden residence veranda beside a pond, covered timber corridor, pale gravel forecourt, pond reflections below the open veranda",
       "tags": "scenery, shinden, pond_garden, covered_corridor",
       "promptFormat": "comma",
       "searchTags": [
@@ -14437,7 +14437,7 @@
       "name": "Crematorium garden waiting lounge",
       "group": "Indoor",
       "thumbnail": "crematorium_garden_waiting_lounge.webp",
-      "text": "Crematorium garden waiting lounge, restrained rows of seats facing a quiet enclosed garden, frosted doors and soft indirect light, garden glazing along the seating area, a quiet courtyard beyond the panes",
+      "text": "Crematorium garden waiting lounge, rows of seats along the garden windows, frosted doors and soft indirect light, garden glazing along the seating area, a quiet courtyard beyond the panes",
       "tags": "scenery, garden_lounge, frosted_doors, courtyard_view",
       "promptFormat": "comma",
       "searchTags": [
@@ -14745,8 +14745,8 @@
       "name": "Derelict timber school classroom",
       "group": "Japanese",
       "thumbnail": "derelict_timber_school_classroom.webp",
-      "text": "Derelict timber school classroom, Japanese wooden schoolroom, grass through split floorboards, daylight through a collapsed ceiling bay, warped desks, splintered floorboards below the damaged roof, leaves collecting between the desk legs",
-      "tags": "scenery, derelict_classroom, grass, broken_floorboards",
+      "text": "Damaged timber school classroom, Japanese wooden schoolroom, grass through split floorboards, daylight through a collapsed ceiling bay, warped desks, splintered floorboards below the damaged roof, leaves collecting between the desk legs",
+      "tags": "scenery, damaged_classroom, grass, broken_floorboards",
       "promptFormat": "comma",
       "searchTags": [
         "廃校になった木造校舎の教室",
@@ -14762,7 +14762,7 @@
       "name": "Drained ryokan bath hall",
       "group": "Japanese",
       "thumbnail": "drained_ryokan_bath_hall.webp",
-      "text": "Drained ryokan bath hall, empty dry bath basin, chalky waterline and mineral scale, overturned wooden bucket and bathing stool, still air, mineral bands inside the dry basin, a fallen bucket beside the worn step",
+      "text": "Drained ryokan bath hall, dry bath basin, chalky waterline and mineral scale, overturned wooden bucket and bathing stool, still air, mineral bands inside the dry basin, a fallen bucket beside the worn step",
       "tags": "scenery, dry_bath_basin, waterline, overturned_bucket",
       "promptFormat": "comma",
       "searchTags": [
@@ -15453,7 +15453,7 @@
       "id": "drained_school_swimming_pool",
       "name": "Drained school swimming pool",
       "group": "Japanese",
-      "text": "drained outdoor Japanese school pool, blue lane stripes across the dry basin, shallow puddle and leaves in one corner, hose and deck brush by the rim, lane markings down the empty basin, dry overflow grilles beneath the coping",
+      "text": "drained outdoor Japanese school pool, blue lane stripes across the dry basin, shallow puddle and leaves in one corner, hose and deck brush by the rim, lane markings on the exposed pool floor, dry overflow grilles beneath the coping",
       "tags": "scenery, drained_pool, lane_markings, deck_brush",
       "searchTags": [
         "清掃前の水を抜いた学校プール",
@@ -15951,7 +15951,7 @@
       "id": "yellow_fluorescent_maze_rooms",
       "name": "Yellow fluorescent maze rooms",
       "group": "Fantasy & Sci-Fi",
-      "text": "empty interconnected rooms, faded yellow wallpaper, low fluorescent ceiling grid and worn beige carpet, offset openings, repeated partition corners under ceiling grids",
+      "text": "interconnected rooms, faded yellow wallpaper, low fluorescent ceiling grid and worn beige carpet, offset openings, repeated partition corners under ceiling grids",
       "tags": "scenery, backrooms, yellow_wallpaper, fluorescent_lights",
       "searchTags": [
         "黄色い壁紙のバックルームズ",
@@ -15970,7 +15970,7 @@
       "id": "vaporwave_atrium_mall",
       "name": "Vaporwave atrium mall",
       "group": "Fantasy & Sci-Fi",
-      "text": "empty vaporwave mall atrium, pastel pink balconies and mint tiles, still fountain beneath a violet skylight, soft reflections across an empty atrium floor",
+      "text": "vaporwave mall atrium, pastel pink balconies and mint tiles, still fountain beneath a violet skylight, soft reflections across the atrium floor",
       "tags": "scenery, vaporwave, mall_atrium, pastel_balconies",
       "searchTags": [
         "無人のベイパーウェーブモール",
@@ -16143,7 +16143,7 @@
       "id": "beach_contest_plywood_stage",
       "name": "Beach contest plywood stage",
       "group": "Outdoor",
-      "text": "small seaside contest platform on sand, white edged plywood deck and two short steps, beach hut to one side and open sea behind, sand pressed around the plywood supports, temporary steps beside the sea-facing platform",
+      "text": "small seaside contest platform on sand, white edged plywood deck and two short steps, beach hut to one side and open sea behind, sand pressed around the plywood supports, temporary steps beside the beachfront platform",
       "tags": "scenery, beach_stage, sand, beach_hut",
       "searchTags": [
         "海の家前のビーチコンテスト会場",
@@ -16543,7 +16543,7 @@
       "id": "housing_estate_mobile_library",
       "name": "Housing estate mobile library",
       "group": "Japanese",
-      "text": "mobile library bus beside a Japanese housing estate, side panel open as an awning above book spines facing the sidewalk, bookshelves inside the parked van, folding step level with the estate pavement",
+      "text": "mobile library bus beside a Japanese housing estate, side panel open as an awning above books displayed beside the sidewalk, bookshelves inside the parked van, folding step level with the estate pavement",
       "tags": "scenery, mobile_library, shelving, housing_estate",
       "searchTags": [
         "団地の移動図書館",
@@ -16695,7 +16695,7 @@
       "id": "glass_bottom_boat_viewing_well",
       "name": "Glass bottom boat viewing well",
       "group": "Indoor",
-      "text": "glass bottom excursion boat, long glazed viewing well between facing benches, bright reef visible beneath the floor, thick glass inside the recessed frame",
+      "text": "glass bottom excursion boat, long glazed viewing well between the bench seats, bright reef visible beneath the floor, thick glass inside the recessed frame",
       "tags": "scenery, glass_bottom_boat, viewing_well, reef",
       "searchTags": [
         "グラスボートの船底窓",
@@ -16829,7 +16829,7 @@
       "id": "steam_locomotive_firebox_cab",
       "name": "Steam locomotive firebox cab",
       "group": "Indoor",
-      "text": "steam locomotive cab interior, iron firebox door and a brass pressure gauge, short levers and an open side facing the track, firelight around the iron door, brass gauge faces above the footplate",
+      "text": "steam locomotive cab interior, iron firebox door and a brass pressure gauge, short levers beside an opening along the track, firelight around the iron door, brass gauge faces above the footplate",
       "tags": "scenery, steam_locomotive, firebox, pressure_gauge",
       "searchTags": [
         "蒸気機関車の運転台の焚口側",
@@ -16905,7 +16905,7 @@
       "id": "covered_wagon_rear_opening",
       "name": "Covered wagon rear opening",
       "group": "Indoor",
-      "text": "covered wagon interior facing the rear, curved hoop ribs beneath canvas, wooden crates beside a framed view of a dirt road, canvas hood framing the opening, wagon tracks beyond the wooden tailboard",
+      "text": "covered wagon interior near the rear opening, curved hoop ribs beneath canvas, wooden crates beside a framed view of a dirt road, canvas hood framing the opening, wagon tracks beyond the wooden tailboard",
       "tags": "scenery, covered_wagon, canvas_hood, dirt_road",
       "searchTags": [
         "幌馬車の荷台から見た道",
@@ -17842,7 +17842,7 @@
       "id": "japanese_cargo_van_side_door",
       "name": "Cargo van side door",
       "group": "Outdoor",
-      "text": "white boxy Japanese cargo van on gray asphalt, sliding side door fully open, white door panel set back along the rear bodywork, low step below the wide doorway, empty charcoal cargo floor, plain metal side walls, steel wheels",
+      "text": "white boxy Japanese cargo van on gray asphalt, sliding side door fully open, white door panel set back along the rear bodywork, low step below the wide doorway, charcoal cargo floor, plain metal side walls, steel wheels",
       "tags": "scenery, japanese_cargo_van, sliding_side_door, low_step, cargo_floor, steel_wheels",
       "searchTags": [
         "ハイエース",
@@ -17865,7 +17865,7 @@
       "id": "japanese_cargo_van_rear_bay",
       "name": "Cargo van rear bay",
       "group": "Indoor",
-      "text": "empty rear cargo bay of a white Japanese commercial van, single rear hatch raised overhead on two gas struts, long flat charcoal rubber floor between exposed wheel arches, ribbed metal ceiling, gray lower wall panels, two front seatbacks at the far end",
+      "text": "rear cargo bay of a white Japanese commercial van, single rear hatch raised overhead on two gas struts, long flat charcoal rubber floor between exposed wheel arches, ribbed metal ceiling, gray lower wall panels, two front seatbacks at the far end",
       "tags": "scenery, japanese_cargo_van, raised_rear_hatch, gas_struts, rubber_load_floor, wheel_arches",
       "searchTags": [
         "ハイエース",
@@ -18412,8 +18412,8 @@
       "name": "NieR Amusement Park Avenue",
       "group": "Fantasy & Sci-Fi",
       "thumbnail": "nier_amusement_park_avenue.webp",
-      "text": "NieR Automata style abandoned amusement park, cracked parade avenue at dusk, warm bulbs along faded carnival stalls, distant Ferris wheel above the rooftops, illuminated castle facade at the end of the avenue",
-      "tags": "scenery, abandoned_amusement_park, carnival_bulbs, Ferris_wheel",
+      "text": "NieR Automata style weathered amusement park, cracked parade avenue at dusk, warm bulbs along faded carnival stalls, distant Ferris wheel above the rooftops, illuminated castle facade at the end of the avenue",
+      "tags": "scenery, weathered_amusement_park, carnival_bulbs, Ferris_wheel",
       "searchTags": [
         "遊園地廃墟・夜のメインストリート",
         "ニーアオートマタ",
@@ -18442,7 +18442,7 @@
       "name": "NieR Factory Furnace Catwalk",
       "group": "Fantasy & Sci-Fi",
       "thumbnail": "nier_factory_furnace_catwalk.webp",
-      "text": "NieR Automata style abandoned factory, narrow grated catwalk high above a furnace pit, rust-red pipes across the ceiling, layered steel walkways far below, amber light through the floor grating",
+      "text": "NieR Automata style weathered factory, narrow grated catwalk high above a furnace pit, rust-red pipes across the ceiling, layered steel walkways far below, amber light through the floor grating",
       "tags": "scenery, industrial_catwalk, furnace_pit, overhead_pipes",
       "searchTags": [
         "工場廃墟・炉の上の連絡通路",
@@ -18653,7 +18653,7 @@
       "name": "Zenless Zone Zero Sixth Street Video Store",
       "group": "Indoor",
       "thumbnail": "zenless_zone_zero_sixth_street_video_store.webp",
-      "text": "Zenless Zone Zero style Sixth Street video store, narrow aisles of colorful cassette cases, handwritten shelf dividers, chunky CRT television above the counter, afternoon light through the street-facing glass",
+      "text": "Zenless Zone Zero style Sixth Street video store, narrow aisles of colorful cassette cases, handwritten shelf dividers, chunky CRT television above the counter, afternoon light through the storefront glass",
       "tags": "scenery, video_store, cassette_shelves, CRT_television",
       "searchTags": [
         "ゼンレスゾーンゼロ・六分街のビデオ店",
@@ -18682,7 +18682,7 @@
       "name": "Daylight Review Stream Workbench",
       "group": "Indoor",
       "thumbnail": "daylight_review_stream_workbench.webp",
-      "text": "front-facing livestream view across a pale wooden workbench, clear tabletop in the foreground, pegboard with neatly spaced tools, shallow parts drawers along one side, soft daylight through a frosted window",
+      "text": "livestream camera view across a pale wooden workbench, clear tabletop in the foreground, pegboard with neatly spaced tools, shallow parts drawers along one side, soft daylight through a frosted window",
       "tags": "scenery, workbench, wall_pegboard, small_parts_drawers",
       "searchTags": [
         "昼の工作・商品レビュー配信",
