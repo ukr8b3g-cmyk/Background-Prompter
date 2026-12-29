@@ -91,6 +91,7 @@ const server = http.createServer((request, response) => {
     window.fixtureRoot = document;
     ${url.searchParams.get('root') === 'shadow' ? `const host = document.createElement('div'); document.body.prepend(host); fixtureRoot = host.attachShadow({mode:'open'}); [...document.body.children].filter(node => node !== host && node.tagName !== 'SCRIPT').forEach(node => fixtureRoot.appendChild(node));` : ''}
     window.gradioApp = () => fixtureRoot;
+    window.submit = (...args) => args;
     window.fixtureErrors = []; window.fixtureUpdates = 0;
     window.fixtureMessages = 0; window.fixtureRegistrations = {};
     // Delay native cross-tab notifications while leaving localStorage writes real.
@@ -193,6 +194,33 @@ async function main() {
             }, 'native new picker tab');
             const p = await attach(pickerTarget.targetId); await p.ready();
             await p.expect('__test.connectionStatus === "connected"');
+            // Real tab storage, but delay and duplicate notifications in both directions.
+            const edit = (tab, value) => tab.eval(`{ const editor = document.querySelector('[data-k2bg-editor]');
+                editor.value = ${JSON.stringify(value)}; editor.dispatchEvent(new Event('input', { bubbles:true })); }`);
+            await a.click('#k2bg-txt2img-bar [data-k2bg-action="enabled"]');
+            await p.expect('__test.state.enabled');
+            await a.eval('fixtureHold = true'); await p.eval('fixtureHold = true');
+            await a.click('[data-k2bg-action="style-boost"][data-value="anime"]');
+            const baseline = await a.eval('__test.state.generated');
+            await p.eval('document.querySelector("[data-k2bg-editor]").focus()');
+            await edit(p, 'picker earlier');
+            assert.equal(await p.eval('document.activeElement.value'), 'picker earlier');
+            assert.equal(await p.eval('__test.state.styleBoost'), 'anime');
+            await edit(a, '本体で最後に編集');
+            for (const tab of [a, p]) {
+                await tab.expect('fixturePending.length > 0');
+                await tab.eval('fixtureFlush()');
+                assert.equal(await tab.eval('document.querySelector("[data-k2bg-editor]").value'), '本体で最後に編集');
+                assert.equal(await tab.eval('__test.state.generated'), baseline);
+                assert.equal(await tab.eval('__test.state.styleBoost'), 'anime');
+            }
+            assert.equal(await a.eval("submit(null, '')[1]"), '本体で最後に編集');
+            await a.eval('fixtureHold = true');
+            await edit(p, '次の編集');
+            assert.equal(await a.eval("submit(null, '')[1]"), '次の編集');
+            await a.eval('fixtureFlush()');
+            await a.click('#k2bg-txt2img-bar [data-k2bg-action="enabled"]');
+            await p.expect('!__test.state.enabled');
             await b.eval('__test.updateDraft("B independent draft", null)');
             await p.eval('{ const e = document.querySelector("[data-k2bg-editor]"); e.value="forest"; e.dispatchEvent(new Event("input", { bubbles:true })); }');
             await a.expect('__test.state.draft === "forest"');
@@ -310,6 +338,47 @@ async function main() {
             assert.deepEqual(await tab.eval('fixtureErrors'), []);
             await cdp.send('Target.disposeBrowserContext', { browserContextId });
             console.log('PASS Chromium settings: normal 228/drawer 200 survive reload independently; legacy favorites, missing presets, profile, draft, width and original legacy record preserved');
+        }
+        for (const [lang, width, container] of [['ja', 1200, '#k2bg-app'], ['en', 420, '#k2bg-drawer-host']]) {
+            const { browserContextId } = await cdp.send('Target.createBrowserContext');
+            const tab = await create(`${origin}/quota/?lang=${lang}`, browserContextId);
+            await tab.ready(); await tab.viewport(width, 860);
+            if (container === '#k2bg-drawer-host') await tab.click('#k2bg-txt2img-bar [data-k2bg-action="drawer"]');
+            const editor = container + ' [data-k2bg-editor]';
+            const warning = container + ' [data-k2bg-save-warning]';
+            const retry = warning + ' [data-k2bg-action="retry-save"]';
+            await tab.eval(`{
+                const original = Storage.prototype.setItem;
+                window.failWrites = true;
+                Storage.prototype.setItem = function(key, value) {
+                    if (failWrites && key.startsWith('k2bg_state_v2:')) throw new DOMException('full', 'QuotaExceededError');
+                    return original.call(this, key, value);
+                };
+                Object.defineProperty(navigator, 'clipboard', { value: { async writeText(text) { window.copied = text; } } });
+                const editor = document.querySelector('${editor}');
+                editor.focus(); editor.value = '雨の窓辺'; editor.dispatchEvent(new Event('input', {bubbles:true}));
+            }`);
+            const visible = `document.querySelector('${warning}').getClientRects().length > 0`;
+            assert.ok(await tab.eval(visible));
+            assert.ok(await tab.eval(`document.activeElement.matches('${editor}')`));
+            assert.ok(await tab.eval(`!window.dispatchEvent(new Event('beforeunload', { cancelable: true }))`));
+            const label = await tab.eval(`document.querySelector('${warning}').textContent`);
+            assert.match(label, lang === 'ja' ? /保存/ : /save/i);
+            assert.ok(await tab.eval(`((box) => box.scrollWidth <= box.clientWidth + 1)(document.querySelector('${warning}'))`));
+            await tab.click(container + ' [data-k2bg-action="copy"]');
+            assert.equal(await tab.eval('window.copied'), '雨の窓辺');
+            await tab.click(retry);
+            assert.ok(await tab.eval(visible));
+            await tab.eval('failWrites = false');
+            await tab.click(retry);
+            assert.ok(!await tab.eval(visible));
+            assert.ok(await tab.eval(`document.activeElement.matches('${editor}')`));
+            assert.ok(await tab.eval(`window.dispatchEvent(new Event('beforeunload', { cancelable: true }))`));
+            await tab.reload();
+            assert.equal(await tab.eval('__test.state.draft'), '雨の窓辺');
+            assert.deepEqual(await tab.eval('fixtureErrors'), []);
+            await cdp.send('Target.disposeBrowserContext', { browserContextId });
+            console.log(`PASS Chromium ${lang} ${width}px: unsaved warning, copy, retry, focus and reload`);
         }
         const { browserContextId } = await cdp.send('Target.createBrowserContext');
         const failure = await create(`${origin}/failure/?mode=channel`, browserContextId);

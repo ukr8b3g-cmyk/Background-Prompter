@@ -131,6 +131,10 @@
             unlinked: "Open this picker using Open in new tab in the original WebUI.",
             ambiguous: "Multiple WebUI tabs share this session. Open a new picker from the intended WebUI.",
             retry: "Retry loading",
+            saveFailed: "Changes couldn’t be saved. Copy your draft before reloading.",
+            retrySave: "Retry save",
+            saved: "Changes saved.",
+            replaceDraft: "Another tab saved a newer draft. Replace it with the text in this tab?",
             copied: "Copied.",
             copyFailed: "Could not copy.",
             loadFailed: "Background Prompter could not be loaded.",
@@ -225,6 +229,10 @@
             unlinked: "元のWebUIの「別タブで開く」から、この画面を開いてください。",
             ambiguous: "同じセッションのWebUIが複数あります。挿入先のWebUIから別タブを開き直してください。",
             retry: "読込を再試行",
+            saveFailed: "変更を保存できませんでした。再読み込みする前に下書きをコピーしてください。",
+            retrySave: "保存を再試行",
+            saved: "変更を保存しました。",
+            replaceDraft: "別のタブで新しい下書きが保存されています。このタブの内容で上書きしますか？",
             copied: "コピーしました。",
             copyFailed: "コピーできませんでした。",
             loadFailed: "Background Prompterを読み込めませんでした。",
@@ -246,6 +254,7 @@
     let uiLanguage = "en";
     let savedPresetId = "";
     let storedStateLoaded = false;
+    let pendingDraft = null;
     let initializing = false;
     let reloading = false;
     let thumbnailRevision = "";
@@ -264,6 +273,7 @@
         ready: false,
         enabled: false,
         enabledRevision: { counter:0, actor:'legacy' },
+        draftRevision: { counter: 0, actor: "legacy" },
         presets: [],
         totalAvailable: 0,
         selectedName: "",
@@ -295,6 +305,7 @@
         recent: [],
         inserted: { txt2img: null, img2img: null },
         notice: "",
+        saveFailed: false,
     };
 
     function appRoot() {
@@ -552,12 +563,12 @@
         if (state.ready) refreshAll();
     }
 
-    function validEnabledRevision(value) { return value && Number.isSafeInteger(value.counter) && value.counter>=0 && typeof value.actor==='string' && value.actor.length>0 && value.actor.length<=200; }
-    function compareEnabledRevision(a,b) { return a.counter-b.counter || (a.actor<b.actor?-1:a.actor>b.actor?1:0); }
+    function validRevision(value) { return value && Number.isSafeInteger(value.counter) && value.counter>=0 && typeof value.actor==='string' && value.actor.length>0 && value.actor.length<=200; }
+    function compareRevision(a,b) { return a.counter-b.counter || (a.actor<b.actor?-1:a.actor>b.actor?1:0); }
     function mergeEnabled(value, revision) {
         if(typeof value!=='boolean')return false;
-        if(validEnabledRevision(revision)){
-            const order=compareEnabledRevision(revision,state.enabledRevision);
+        if(validRevision(revision)){
+            const order=compareRevision(revision,state.enabledRevision);
             if(order<0 || (order===0 && revision.counter>0))return false;
             state.enabledRevision={...revision};
         }else if(state.enabledRevision.counter>0)return false;
@@ -576,14 +587,15 @@
     function readLatestTabState() {
         try {
             const saved = readStateRecord(STATE_KEY);
-            if (validEnabledRevision(saved?.enabledRevision) && compareEnabledRevision(saved.enabledRevision, state.enabledRevision) > 0) {
-                mergeEnabled(saved.enabled, saved.enabledRevision);
+            if (validRevision(saved?.enabledRevision) && compareRevision(saved.enabledRevision, state.enabledRevision) > 0) {
+                if (mergeEnabled(saved.enabled, saved.enabledRevision) && state.ready) syncEnableControls();
             }
             return saved;
         } catch (error) {
             // Losing read access after startup needs the same protection as a
             // failed initial read, including writes through a linked picker.
             storedStateLoaded = false;
+            setSaveWarning(false);
             queryAll("[data-k2bg-draft-warning]").forEach(item => { item.hidden = false; });
             console.warn("Background Prompter: could not read the latest tab settings", error);
             return undefined;
@@ -601,7 +613,8 @@
             state.enabled = tabState && typeof saved.enabled === "boolean"
                 ? saved.enabled
                 : preferred === "true" || (preferred !== "false" && saved.enabled === true);
-            state.enabledRevision=validEnabledRevision(saved.enabledRevision)?{...saved.enabledRevision}:{counter:0,actor:'legacy'};
+            state.enabledRevision=validRevision(saved.enabledRevision)?{...saved.enabledRevision}:{counter:0,actor:'legacy'};
+            state.draftRevision = validRevision(saved.draftRevision) ? saved.draftRevision : { counter: 0, actor: "legacy" };
             state.selectedName = saved.selectedName || "";
             savedPresetId = saved.selectedId || "";
             state.profile = ["auto", "tags-first", "natural-first"].includes(saved.profile) ? saved.profile : "auto";
@@ -637,22 +650,113 @@
         sharedLoaded = true;
     }
 
-    function persistState() {
-        // A later successful read of Enable alone cannot recover a missed draft.
-        if (!storedStateLoaded || readLatestTabState() === undefined) return;
+    function draftSnapshot() {
+        return {
+            draftRevision: state.draftRevision,
+            selectedName: state.selectedName,
+            selectedId: state.presets.length ? selectedPreset()?.id : savedPresetId,
+            profile: state.profile,
+            styleBoost: state.styleBoost,
+            styleBoostLast: state.styleBoostLast,
+            generated: state.generated,
+            draft: state.draft,
+            dirty: state.dirty,
+        };
+    }
+
+    function newerDraft(value) {
+        return validRevision(value?.draftRevision) && compareRevision(value.draftRevision, state.draftRevision) > 0;
+    }
+
+    function mergeDraft(value, keepText = false) {
+        if ((pendingDraft && !keepText) || !storedStateLoaded || !state.ready || typeof value?.draft !== "string") return false;
+        if (validRevision(value.draftRevision)) {
+            if (!newerDraft(value)) return false;
+        } else if (state.draftRevision.counter || (value.type === "draft" && value.selectedName !== state.selectedName)) {
+            return false;
+        }
+        // Do not write an old catalog's selection over a peer that already reloaded.
+        const preset = state.presets.find(item => item.name === value.selectedName);
+        if (!preset || (value.selectedId && preset.id !== value.selectedId)) return false;
+        const profile = ["auto", "tags-first", "natural-first"].includes(value.profile) ? value.profile : state.profile;
+        const boost = ["none", "photo", "anime"].includes(value.styleBoost) ? value.styleBoost : state.styleBoost;
+        const changed = preset.name !== state.selectedName || profile !== state.profile || boost !== state.styleBoost;
+        if (validRevision(value.draftRevision)) state.draftRevision = value.draftRevision;
+        state.selectedName = preset.name;
+        state.profile = profile;
+        state.styleBoost = boost;
+        if (boost !== "none") state.styleBoostLast = boost;
+        else if (["photo", "anime"].includes(value.styleBoostLast)) state.styleBoostLast = value.styleBoostLast;
+        state.generated = typeof value.generated === "string" ? value.generated : buildPrompt(preset);
+        if (!keepText) state.draft = value.draft;
+        state.dirty = keepText ? state.draft !== state.generated : Boolean(value.dirty);
+        lastAutoProfile = resolvedProfile();
+        if (value.type === "state") return true; // The full-state receiver also refreshes favorites.
+        if (changed) refreshAll();
+        else {
+            syncEditorValue(null);
+            updateDirtyIndicators();
+            ensureCompactBars();
+        }
+        return true;
+    }
+
+    function syncLatestDraft() {
+        if (!storedStateLoaded || !state.ready) return;
+        const saved = readLatestTabState();
+        if (newerDraft(saved)) mergeDraft(saved);
+    }
+
+    function setSaveWarning(failed) {
+        if (state.saveFailed === failed) return;
+        state.saveFailed = failed;
+        queryAll("[data-k2bg-save-warning]").forEach(item => { item.hidden = !failed; });
+    }
+
+    function warnUnsavedDraft(event) {
+        if (!pendingDraft) return;
+        event.preventDefault();
+        event.returnValue = true;
+    }
+
+    function protectDraft(change, base) {
+        if (!change) return;
+        if (!pendingDraft) window.addEventListener("beforeunload", warnUnsavedDraft);
+        pendingDraft = { change, base: pendingDraft?.base || base };
+    }
+
+    function persistState({ draftChange, retry = false } = {}) {
+        // A failed regeneration also carries an explicit choice of settings.
+        const change = pendingDraft?.change === "regenerate" ? "regenerate" : draftChange || pendingDraft?.change;
+        const saved = storedStateLoaded ? readLatestTabState() : undefined;
+        if (saved === undefined) {
+            protectDraft(change, state.draftRevision);
+            return false;
+        }
+        const last = newerDraft(saved) ? saved.draftRevision : state.draftRevision;
+        // A failed write stays local. Do not let an automatic retry overwrite a
+        // different tab's subsequent edit or replace the text still being rescued.
+        if (pendingDraft && compareRevision(last, pendingDraft.base) > 0) {
+            if (draftChange) pendingDraft.change = change;
+            if (!retry || !window.confirm(t("replaceDraft"))) return false;
+            const current = readLatestTabState();
+            if (current === undefined || (validRevision(current?.draftRevision)
+                && compareRevision(current.draftRevision, last) > 0)) return false;
+        }
+        if (newerDraft(saved)) {
+            // Typing replaces only the text. Keep the latest selection, Boost
+            // and generated baseline even if their notification is still queued.
+            if (change === "text") mergeDraft(saved, true);
+            else if (!change && !mergeDraft(saved)) return false;
+        }
+        const revision = change ? { counter: last.counter + 1, actor: instanceId } : state.draftRevision;
         try {
             localStorage.setItem(STATE_KEY, JSON.stringify({
                 settingsVersion: SETTINGS_VERSION,
                 enabled: state.enabled,
                 enabledRevision: state.enabledRevision,
-                selectedName: state.selectedName,
-                selectedId: state.presets.length ? selectedPreset()?.id : savedPresetId,
-                profile: state.profile,
-                styleBoost: state.styleBoost,
-                styleBoostLast: state.styleBoostLast,
-                generated: state.generated,
-                draft: state.draft,
-                dirty: state.dirty,
+                ...draftSnapshot(),
+                draftRevision: revision,
                 drawerGroup: state.drawerGroup,
                 cardSize: state.cardSize,
                 countMode: state.countMode,
@@ -665,8 +769,19 @@
                 inserted: state.inserted,
             }));
         } catch (error) {
+            protectDraft(change, last);
+            setSaveWarning(true);
             console.warn("Background Prompter: state could not be saved", error);
+            return false;
         }
+        state.draftRevision = revision;
+        setSaveWarning(false);
+        if (pendingDraft) {
+            pendingDraft = null;
+            window.removeEventListener("beforeunload", warnUnsavedDraft);
+            if (!draftChange) broadcastState();
+        }
+        return true;
     }
 
     function selectedPreset() {
@@ -864,18 +979,20 @@
     }
 
     function selectPreset(name, { broadcast = true } = {}) {
+        syncLatestDraft();
         const preset = state.presets.find((item) => item.name === name);
         if (!preset || preset.name === state.selectedName) return;
         if (state.dirty && !window.confirm(t("confirmSelect"))) return;
         state.selectedName = preset.name;
         addRecent(preset.name);
         setGeneratedDraft();
-        persistState();
+        persistState({ draftChange: "regenerate" });
         refreshAll();
         if (broadcast) broadcastState();
     }
 
     function changeProfile(profile) {
+        syncLatestDraft();
         if (!["auto", "tags-first", "natural-first"].includes(profile)) return;
         if (state.dirty && !window.confirm(t("confirmRegenerate"))) {
             refreshAll();
@@ -884,12 +1001,13 @@
         state.profile = profile;
         setGeneratedDraft();
         lastAutoProfile = resolvedProfile();
-        persistState();
+        persistState({ draftChange: "regenerate" });
         refreshAll();
         broadcastState();
     }
 
     function changeStyleBoost(value) {
+        syncLatestDraft();
         if (!["photo", "anime"].includes(value)) return;
         if (state.dirty && !window.confirm(t("confirmRegenerate"))) {
             refreshStyleBoostControls();
@@ -898,12 +1016,13 @@
         state.styleBoost = state.styleBoost === value ? "none" : value;
         if(state.styleBoost!=='none')state.styleBoostLast=state.styleBoost;
         setGeneratedDraft();
-        persistState();
+        persistState({ draftChange: "regenerate" });
         refreshAll();
         broadcastState();
     }
 
     function setStyleBoostEnabled(enabled) {
+        syncLatestDraft();
         if((state.styleBoost!=='none')===(enabled===true)){refreshStyleBoostControls();return;}
         changeStyleBoost(enabled ? state.styleBoostLast : state.styleBoost);
     }
@@ -911,16 +1030,10 @@
     function updateDraft(value, source) {
         state.draft = value;
         state.dirty = state.draft !== state.generated;
-        persistState();
+        persistState({ draftChange: "text" });
         updateDirtyIndicators();
         syncEditorValue(source);
-        broadcast({
-            type: "draft",
-            selectedName: state.selectedName,
-            generated: state.generated,
-            draft: state.draft,
-            dirty: state.dirty,
-        });
+        broadcast({ type: "draft", ...draftSnapshot() });
     }
 
     function syncEditorValue(source) {
@@ -1143,6 +1256,10 @@
             </label>
             <p class="k2bg-profile-note">${escapeHtml(profileLabel())}</p>
             <p class="k2bg-notice" data-k2bg-draft-warning role="status"${storedStateLoaded ? " hidden" : ""}>${t("draftUnavailable")}</p>
+            <div class="k2bg-notice" data-k2bg-save-warning${state.saveFailed ? "" : " hidden"}>
+                <span role="alert">${t("saveFailed")}</span>
+                <button type="button" class="k2bg-secondary" data-k2bg-action="retry-save">${t("retrySave")}</button>
+            </div>
             <label class="k2bg-field k2bg-editor-field">
                 <span>${t("outputPrompt")}</span>
                 <textarea data-k2bg-editor rows="${compact ? 6 : 9}" spellcheck="false">${escapeHtml(state.draft)}</textarea>
@@ -1665,6 +1782,7 @@
     }
 
     function selectedGenerationPrompt() {
+        syncLatestDraft();
         if (!state.ready || state.enabled !== true || !state.draft.trim()) return null;
         return { text: state.draft, profile: resolvedProfile() };
     }
@@ -1712,6 +1830,7 @@
     }
 
     function requestInsert(target) {
+        syncLatestDraft();
         if (!state.draft.trim()) {
             setNotice(t("emptyPrompt"));
             return;
@@ -1751,10 +1870,11 @@
     }
 
     function resetDraft() {
+        syncLatestDraft();
         state.generated = buildPrompt(selectedPreset());
         state.draft = state.generated;
         state.dirty = false;
-        persistState();
+        persistState({ draftChange: "regenerate" });
         refreshAll();
         broadcastState();
     }
@@ -1764,6 +1884,13 @@
         if (!button || ["INPUT", "SELECT", "TEXTAREA"].includes(button.tagName)) return;
         const action = button.dataset.k2bgAction;
         if (action === "language") return switchLanguage(button);
+        if (action === "retry-save") {
+            if (persistState({ retry: true })) {
+                setNotice(t("saved"));
+                button.closest("[data-k2bg-detail], .k2bg-drawer-editor")?.querySelector("[data-k2bg-editor]")?.focus();
+            }
+            return;
+        }
         if (action === "reload-presets") return reloadPresets();
         if (action === "shuffle") return shufflePresets(Boolean(button.closest(".k2bg-drawer-host")));
         if (action === "select") selectPreset(button.dataset.name);
@@ -1849,7 +1976,7 @@
     function broadcast(message) {
         // An attached picker shares the host's tab key. Keep temporary edits
         // local so a healthy peer cannot save them over an unreadable draft.
-        if (!storedStateLoaded && (message.type === "draft" || message.type === "state")) return false;
+        if ((!storedStateLoaded || pendingDraft) && (message.type === "draft" || message.type === "state")) return false;
         const payload = { ...message, scope, session: hostSessionId, source: instanceId, timestamp: Date.now() };
         try {
             if (channel) channel.postMessage(payload);
@@ -1864,13 +1991,7 @@
     function broadcastState() {
         broadcast({
             type: "state",
-            selectedName: state.selectedName,
-            profile: state.profile,
-            styleBoost: state.styleBoost,
-            styleBoostLast: state.styleBoostLast,
-            generated: state.generated,
-            draft: state.draft,
-            dirty: state.dirty,
+            ...draftSnapshot(),
             favorites: [...state.favorites],
             recent: state.recent,
         });
@@ -1893,27 +2014,11 @@
         } else if (message.type === "state") {
             importLegacyShared(message);
             if (!sharedLoaded) return;
-            // Keep a temporary draft editable until the user can copy it out.
-            if (sameSession && storedStateLoaded) {
-                if (state.presets.some((item) => item.name === message.selectedName)) state.selectedName = message.selectedName;
-                state.profile = ["auto", "tags-first", "natural-first"].includes(message.profile) ? message.profile : state.profile;
-                state.styleBoost = ["none", "photo", "anime"].includes(message.styleBoost) ? message.styleBoost : state.styleBoost;
-                state.styleBoostLast=state.styleBoost!=='none'?state.styleBoost:['photo','anime'].includes(message.styleBoostLast)?message.styleBoostLast:state.styleBoostLast;
-                state.generated = typeof message.generated === "string" ? message.generated : buildPrompt(selectedPreset());
-                state.draft = typeof message.draft === "string" ? message.draft : state.generated;
-                state.dirty = Boolean(message.dirty);
-                lastAutoProfile = resolvedProfile();
-            }
+            if (sameSession) mergeDraft(message);
             persistState();
             if (state.ready) refreshAll();
-        } else if (message.type === "draft" && sameSession && storedStateLoaded && message.selectedName === state.selectedName) {
-            state.generated = typeof message.generated === "string" ? message.generated : state.generated;
-            state.draft = typeof message.draft === "string" ? message.draft : state.draft;
-            state.dirty = Boolean(message.dirty);
-            persistState();
-            syncEditorValue(null);
-            updateDirtyIndicators();
-            ensureCompactBars();
+        } else if (message.type === "draft" && sameSession) {
+            if (mergeDraft(message)) persistState();
         } else if (message.type === "connect-request" && sameSession && !isStandalone && state.ready) {
             broadcast({ type: "host-ready", recipient: message.source, requestId: message.requestId, uiPreset: state.uiPreset, checkpoint: state.checkpoint, enabled: state.enabled, enabledRevision:state.enabledRevision });
         } else if (message.type === "host-ready" && sameSession && isStandalone && message.requestId === connectRequestId) {
@@ -2023,7 +2128,7 @@
         const selected = (previousId && presets.find(item => item.id === previousId))
             || presets.find(item => item.name === state.selectedName) || presets[3] || presets[0];
         const selectionChanged = selected.name !== state.selectedName || (previousId && selected.id !== previousId);
-        if (selectionChanged && storedStateLoaded) {
+        if (selectionChanged && storedStateLoaded && !pendingDraft) {
             // A faster peer may have saved an edit under the new name while
             // this tab still filtered draft notifications by the old name.
             const latest = readLatestTabState();
