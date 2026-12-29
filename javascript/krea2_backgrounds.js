@@ -44,6 +44,7 @@
     const sharedVersions = { favorite: new Map(), recent: new Map() };
     let sharedClock = 0;
     let sharedLoaded = false;
+    let sharedSnapshotUnreadable = false;
 
     const STRINGS = {
         en: {
@@ -465,8 +466,42 @@
         } catch (error) { console.warn("Background Prompter: shared operation could not be saved", error); }
     }
 
+    function readSharedSnapshot() {
+        try {
+            const raw = localStorage.getItem(SHARED_KEY);
+            if (raw === null) return null; // Only a missing key permits legacy tab migration.
+            const snapshot = JSON.parse(raw);
+            const lists = [snapshot?.favorites, snapshot?.recent].filter(value => value !== undefined);
+            if (!lists.length || !lists.every(list => Array.isArray(list)
+                    && list.every(name => typeof name === "string" && name))) {
+                throw new Error("Invalid shared lists");
+            }
+            return snapshot;
+        } catch (error) {
+            if (!sharedSnapshotUnreadable) console.warn("Background Prompter: unable to read shared snapshot", error);
+            sharedSnapshotUnreadable = true;
+            return undefined;
+        }
+    }
+
+    function restoreSharedState(saved) {
+        const shared = readSharedSnapshot();
+        if (shared === undefined) {
+            // Keep the damaged snapshot untouched. The operation log is independent.
+            readSharedOperations();
+            return;
+        }
+        sharedSnapshotUnreadable = false;
+        importLegacyShared(shared ?? saved);
+    }
+
     function persistSharedSnapshot() {
         readSharedOperations();
+        const shared = readSharedSnapshot();
+        if (shared === undefined) return;
+        // A same-tab repair or a transient read error produces no storage event.
+        if (sharedSnapshotUnreadable && shared) mergeLegacyShared(shared);
+        sharedSnapshotUnreadable = false;
         try {
             // Keep the old array format readable, but ordinary draft/settings
             // saves must not replace shared state with a tab's stale arrays.
@@ -476,6 +511,11 @@
 
     function importLegacyShared(shared) {
         readSharedOperations();
+        mergeLegacyShared(shared);
+        persistSharedSnapshot();
+    }
+
+    function mergeLegacyShared(shared) {
         for (const [kind, names] of [["favorite", shared.favorites], ["recent", shared.recent]]) {
             if (!Array.isArray(names)) continue;
             names.forEach((name, index) => {
@@ -485,7 +525,7 @@
                 storeSharedOperation(op);
             });
         }
-        persistSharedSnapshot();
+        refreshSharedState();
     }
 
     function recordSharedOperation(kind, name, active = true) {
@@ -525,11 +565,13 @@
     }
 
     function loadStoredState() {
+        let saved = {};
         try {
             const tabState = localStorage.getItem(STATE_KEY);
-            const saved = JSON.parse(tabState || localStorage.getItem("k2bg_state_v1") || "{}");
-            const shared = JSON.parse(localStorage.getItem(SHARED_KEY) || "null") || saved;
-            const preferred = localStorage.getItem(ENABLED_PREF_KEY);
+            saved = JSON.parse(tabState || localStorage.getItem("k2bg_state_v1") || "{}") || {};
+            let preferred;
+            try { preferred = localStorage.getItem(ENABLED_PREF_KEY); }
+            catch { /* Keep the tab's own settings and draft. */ }
             state.enabled = tabState && typeof saved.enabled === "boolean"
                 ? saved.enabled
                 : preferred === "true" || (preferred !== "false" && saved.enabled === true);
@@ -547,8 +589,6 @@
                 ? clamp(Number(saved.drawerCardSize), DRAWER_CARD_MIN, DRAWER_CARD_MAX, DRAWER_CARD_MIN)
                 : DRAWER_CARD_MIN;
             state.drawerWidth = clamp(Number(saved.drawerWidth), 320, Math.max(320, window.innerWidth * 0.94), 560);
-            state.favorites = new Set(Array.isArray(shared.favorites) ? shared.favorites : []);
-            state.recent = Array.isArray(shared.recent) ? shared.recent.slice(0, 20) : [];
             state.inserted = { txt2img: null, img2img: null };
             ["txt2img", "img2img"].forEach((target) => {
                 const inserted = saved.inserted?.[target];
@@ -562,10 +602,10 @@
                 state.generated = saved.generated || "";
                 state.dirty = Boolean(saved.dirty);
             }
-            importLegacyShared(shared);
         } catch (error) {
             console.warn("Background Prompter: saved state could not be read", error);
         }
+        restoreSharedState(saved);
         sharedLoaded = true;
     }
 
@@ -1942,6 +1982,7 @@
         document.documentElement.dataset.k2bgInitialized = "loading";
         uiLanguage = detectUiLanguage();
         if (!storedStateLoaded) { loadStoredState(); restoreLibraryView(); storedStateLoaded = true; }
+        else if (sharedSnapshotUnreadable) restoreSharedState({});
         try {
             await loadPresets();
             mountFullApp();
@@ -1980,6 +2021,11 @@
 
     if (channel) channel.addEventListener("message", (event) => handleBroadcast(event.data));
     window.addEventListener("storage", (event) => {
+        if (event.key === SHARED_KEY && sharedLoaded && sharedSnapshotUnreadable) {
+            restoreSharedState({});
+            if (state.ready) refreshAll();
+            return;
+        }
         if (event.key?.startsWith(SHARED_OP_PREFIX) && event.newValue) {
             try {
                 const op = JSON.parse(event.newValue);

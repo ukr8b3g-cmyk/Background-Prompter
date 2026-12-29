@@ -2,8 +2,103 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {world} = require('./harness.cjs');
 const favorites = page => [...page.api.state.favorites].sort();
+const sharedKey = 'k2bg_shared_v2:/neo';
+const tabKey = p => `k2bg_state_v2:/neo:${p.api.hostSessionId}`;
+
+test('bad shared snapshots do not erase tab settings or edited drafts on initialization and retry', async () => {
+    for (const raw of ['{', '', 'null', '[]', '{"favorites":false,"recent":[]}', '{"recent":[null]}']) {
+        const w = world(), p = w.page({ fail: 1 });
+        const draft = '東京の路地、雨上がりの石畳\n赤い傘';
+        w.storage.set(tabKey(p), JSON.stringify({ selectedName:'Room', draft, dirty:true, profile:'natural-first',
+            favorites:['Stale'], enabled:true, cardSize:212 }));
+        w.storage.set(sharedKey, raw);
+        await p.load();
+        assert.equal(p.api.state.draft, draft, raw);
+        await p.api.initialize();
+        assert.equal(p.api.state.ready, true);
+        assert.equal(p.api.state.selectedName, 'Room');
+        assert.equal(p.api.state.profile, 'natural-first');
+        assert.equal(p.api.state.enabled, true);
+        assert.equal(p.api.state.cardSize, 212);
+        assert.equal(JSON.parse(w.storage.get(tabKey(p))).draft, draft);
+        assert.deepEqual(favorites(p), []);
+        assert.equal(w.storage.get(sharedKey), raw);
+    }
+});
+
+test('retry and the next shared edit recover a repaired snapshot without a storage event', async () => {
+    for (const retry of [true, false]) {
+        const w = world(), p = w.page({fail: retry ? 1 : 0});
+        w.storage.set(tabKey(p), JSON.stringify({selectedName:'Room', draft:'編集中の日本語', dirty:true}));
+        w.storage.set(sharedKey, '{');
+        await p.load();
+        w.storage.set(sharedKey, JSON.stringify({favorites:['Recovered'], recent:['Forest']}));
+        if (retry) {
+            await p.api.initialize();
+            assert.deepEqual(favorites(p), ['Recovered']);
+        }
+        p.api.toggleFavorite('Room');
+        assert.deepEqual(favorites(p), ['Recovered','Room']);
+        // Initial selection records Room ahead of the recovered history.
+        assert.deepEqual(JSON.parse(w.storage.get(sharedKey)), {favorites:['Recovered','Room'], recent:['Room','Forest']});
+        assert.equal(JSON.parse(w.storage.get(tabKey(p))).draft, '編集中の日本語');
+    }
+});
+
+test('an unreadable shared enable preference does not hide the local draft', async () => {
+    const w = world(), p = w.page();
+    w.storage.set(tabKey(p), JSON.stringify({selectedName:'Room', draft:'雨上がりの道路', dirty:true}));
+    const get = w.storage.get.bind(w.storage);
+    w.storage.get = key => {
+        if (key === 'k2bg_enabled_v1:/neo') throw new Error('read failed');
+        return get(key);
+    };
+    await p.load();
+    assert.equal(JSON.parse(get(tabKey(p))).draft, '雨上がりの道路');
+});
+
+test('missing, explicitly empty and damaged shared data have distinct legacy behavior', async () => {
+    for (const raw of [null, '{"favorites":[],"recent":[]}', '{']) {
+        const w = world(), p = w.page();
+        const legacy = JSON.stringify({ selectedName:'Room', draft:'', dirty:true, favorites:['Forest'] });
+        w.storage.set('k2bg_state_v1', legacy);
+        if (raw !== null) w.storage.set(sharedKey, raw);
+        await p.load();
+        assert.equal(p.api.state.draft, '');
+        assert.equal(p.api.state.dirty, true);
+        assert.equal(w.storage.get('k2bg_state_v1'), legacy);
+        assert.deepEqual(favorites(p), raw === null ? ['Forest'] : []);
+        if (raw === '{') assert.equal(w.storage.get(sharedKey), raw);
+    }
+});
 
 for (const mode of ['channel', 'storage']) {
+    test(`${mode}: operations survive corrupt shared data and recovery without mixing drafts`, async () => {
+        const w = world(mode), a = w.page(), b = w.page();
+        await a.load();
+        a.api.updateDraft('甲の編集', null);
+        a.api.toggleFavorite('Forest');
+        w.storage.set(sharedKey, '{');
+        w.storage.set(tabKey(b), JSON.stringify({ selectedName:'Room', draft:'乙の編集', dirty:true }));
+        await b.load(); w.drain();
+        assert.deepEqual(favorites(b), ['Forest']);
+        b.api.toggleFavorite('Room');
+        a.api.toggleFavorite('Forest');
+        w.queue.reverse(); w.drain();
+        assert.equal(w.storage.get(sharedKey), '{');
+        for (const p of [a,b]) assert.deepEqual(favorites(p), ['Room']);
+        const fixed = JSON.stringify({ favorites:['Forest','Recovered'], recent:['Room'] });
+        w.storage.set(sharedKey, fixed);
+        for (const p of [a,b]) p.emit('storage', {key:sharedKey, newValue:fixed});
+        w.drain();
+        for (const [p, draft] of [[a,'甲の編集'],[b,'乙の編集']]) {
+            assert.deepEqual(favorites(p), ['Recovered','Room']);
+            assert.equal(p.api.state.draft, draft);
+            const reload = w.page({session:p.session}); await reload.load();
+            assert.equal(reload.api.state.draft, draft);
+            assert.deepEqual(favorites(reload), ['Recovered','Room']);
+        }
+    });
     for (const reverse of [false, true]) {
         test(`${mode}: concurrent favorites converge and survive reload (${reverse ? 'reverse' : 'forward'})`, async () => {
             const w = world(mode), a = w.page(), b = w.page();

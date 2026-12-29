@@ -295,6 +295,18 @@ async function main() {
             assert.equal(await tab.eval('__test.state.draft'), 'KEEP');
             assert.equal(await tab.eval('__test.state.dirty'), true);
             assert.equal(await tab.eval("localStorage.getItem('k2bg_state_v1')"), legacy);
+            await tab.eval(`{ const editor = document.querySelector('[data-k2bg-editor]');
+                editor.value = '雨の路地、赤い傘'; editor.dispatchEvent(new Event('input',{bubbles:true}));
+                localStorage.setItem('k2bg_shared_v2:/neo', '{'); }`);
+            await tab.reload();
+            assert.equal(await tab.eval("document.querySelector('[data-k2bg-editor]').value"), '雨の路地、赤い傘');
+            assert.equal(await tab.eval("localStorage.getItem('k2bg_shared_v2:/neo')"), '{');
+            const peer = await create(`${origin}/neo/`, browserContextId); await peer.ready();
+            await peer.eval(`localStorage.setItem('k2bg_shared_v2:/neo', JSON.stringify({ favorites:['Room'], recent:[] }))`);
+            await tab.expect('__test.state.favorites.has("Room")');
+            await tab.reload();
+            assert.equal(await tab.eval('__test.state.draft'), '雨の路地、赤い傘');
+            assert.deepEqual(await tab.eval('[...__test.state.favorites].sort()'), ['Forest','Missing preset','Room']);
             assert.deepEqual(await tab.eval('fixtureErrors'), []);
             await cdp.send('Target.disposeBrowserContext', { browserContextId });
             console.log('PASS Chromium settings: normal 228/drawer 200 survive reload independently; legacy favorites, missing presets, profile, draft, width and original legacy record preserved');
