@@ -7,7 +7,7 @@
 
 An image-backed background prompt picker for Forge Neo and ReForge. **It includes 1,100 background presets with preview images.** Browse visually, generate a model-aware prompt, edit it, and insert it into txt2img or img2img.
 
-**v1.2.2** keeps edited prompts when backgrounds are renamed or removed. With Enable on, queued jobs now include the selected background, and Generate skips text already added with Insert. See the [release notes](RELEASE_NOTES.md).
+**v1.2.3** keeps the latest saved draft in sync between the WebUI and its picker. If saving fails, you can copy the text or retry without leaving the editor. See the [release notes](RELEASE_NOTES.md).
 
 ## Features
 
@@ -92,7 +92,7 @@ Restart Forge Neo or ReForge after installation. For manual installation, place 
 
 Forge Neo / ReForge向けの背景プロンプト選択Extensionです。**画像付き背景プリセットを1,100件収録**しています。背景を画像で選び、モデルに合わせたプロンプトを編集してtxt2img / img2imgへ挿入できます。
 
-**v1.2.2** では、背景の名前が変わったり一覧から削除されたりしても、編集中のプロンプトを保持します。EnableがONなら予約生成にも選んだ背景が反映され、Insertで挿入済みの文章は重複しません。[更新内容](RELEASE_NOTES.md)をご覧ください。
+**v1.2.3** では、本体と別タブのピッカーで最新の下書きを共有し、生成や挿入に使います。保存に失敗したときは、編集欄からコピーや再試行ができます。[更新内容](RELEASE_NOTES.md)をご覧ください。
 
 ### 主な機能
 
