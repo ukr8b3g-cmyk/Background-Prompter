@@ -7,7 +7,7 @@
 
 An image-backed background prompt picker for Forge Neo and ReForge. **It includes 1,100 background presets with preview images.** Browse visually, generate a model-aware prompt, edit it, and insert it into txt2img or img2img.
 
-**v1.2.0** adds 421 backgrounds, searchable tags, subcategories, sorting, hover previews and a catalog reload button. See the [release notes](RELEASE_NOTES.md). After updating, reload the original WebUI and reopen its picker tabs using the same browser profile and WebUI address to retain browser data.
+**v1.2.1** preserves each tab's edited prompt even when shared favorites or history cannot be read. See the [release notes](RELEASE_NOTES.md). After updating, reload the original WebUI and reopen its picker tabs using the same browser profile and WebUI address to retain browser data.
 
 ## Features
 
@@ -92,7 +92,7 @@ Restart Forge Neo or ReForge after installation. For manual installation, place 
 
 Forge Neo / ReForge向けの背景プロンプト選択Extensionです。**画像付き背景プリセットを1,100件収録**しています。背景を画像で選び、モデルに合わせたプロンプトを編集してtxt2img / img2imgへ挿入できます。
 
-**v1.2.0** では、背景421件と、検索タグ、サブカテゴリー、並べ替え、原寸プレビュー、プリセット再読み込みを追加しました。[更新内容](RELEASE_NOTES.md)。ブラウザー内のデータを引き継ぐには、更新後も同じプロファイルとWebUIアドレスを使い、元のWebUIを再読み込みしてピッカーを開き直してください。
+**v1.2.1** では、共有のお気に入りや履歴が読み込めない場合も、タブごとに編集中のプロンプトを保持します。[更新内容](RELEASE_NOTES.md)をご覧ください。更新後は同じブラウザープロファイルとWebUIアドレスで元のWebUIを再読み込みし、ピッカーを開き直してください。
 
 ### 主な機能
 

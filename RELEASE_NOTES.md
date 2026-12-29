@@ -1,13 +1,11 @@
-# Background Prompter v1.2.0
+# Background Prompter v1.2.1
 
-- The catalog now has 1,013 backgrounds, including 421 new WebP previews spanning Edo Japan, everyday life around the world, landscapes, visual effects, vehicles, schools, cinemas and sports venues.
-- Search by Japanese or English metadata and browse subcategories. Search tags stay separate from the generated prompt.
-- Sort by catalog order, newest additions, name or category. Hover over a thumbnail to see the original preview, sized to the window.
-- Use the reload icon beside the sort menu to refresh the catalog and preview images while keeping your draft.
+- Reopening a tab now preserves its edited prompt, including an intentionally empty one, when shared favorites or history cannot be read.
+- Valid changes from other tabs remain available. After the shared record is repaired, the picker can read it again on retry or on the next shared edit.
+- The catalog now includes 1,100 backgrounds with previews.
 
 ## 日本語
 
-- 背景421件を追加し、全1,013件になりました。江戸や世界各地の暮らし、自然・視覚効果、乗り物、日本の学校、映画館、スポーツ会場などを収録しています。
-- 日本語・英語の検索タグとサブカテゴリーに対応しました。検索タグは生成プロンプトに入りません。
-- 登録順・新しい順・名前順・カテゴリー順で並べ替えられます。サムネイルにマウスを合わせると、画面に収まる原寸プレビューが開きます。
-- 並べ替えの横の更新アイコンで、編集中のプロンプトを保持したままプリセットとプレビュー画像を再読み込みできます。
+- お気に入りや履歴の共有データが壊れていても、タブを開き直したときに編集中のプロンプトを保持します。意図して空にした下書きも対象です。
+- 別のタブで保存した有効な変更を反映します。共有データの修復後は、読み込みの再試行時や次のお気に入り操作時にも再確認します。
+- プレビュー付きの背景を合計1,100件収録しています。

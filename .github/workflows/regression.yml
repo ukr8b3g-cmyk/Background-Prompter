@@ -48,12 +48,14 @@ jobs:
           current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
           test "$current" = "$GITHUB_SHA"
           mkdir -p dist/Background-Prompter
-          git archive HEAD | tar -xf - -C dist/Background-Prompter
+          package=(assets data javascript scripts style.css LICENSE NOTICE.md README.md RELEASE_NOTES.md VERSION)
+          git archive HEAD -- "${package[@]}" | tar -xf - -C dist/Background-Prompter
           (cd dist && 7z a -tzip "Background-Prompter-$tag.zip" Background-Prompter >/dev/null)
-          python - "$tag" <<'PY'
+          python - "$tag" "${package[@]}" <<'PY'
           import hashlib, pathlib, subprocess, sys, zipfile
           root = pathlib.Path('dist/Background-Prompter')
-          expected = set(subprocess.check_output(['git', 'ls-files'], text=True).splitlines())
+          expected = set(subprocess.check_output(['git', 'ls-files', '--', *sys.argv[2:]], text=True).splitlines())
+          assert set(sys.argv[2:]) == {name.split('/')[0] for name in expected}
           with zipfile.ZipFile(f'dist/Background-Prompter-{sys.argv[1]}.zip') as archive:
               names = {n[len('Background-Prompter/'):] for n in archive.namelist() if not n.endswith('/')}
               assert names == expected, (names - expected, expected - names)
