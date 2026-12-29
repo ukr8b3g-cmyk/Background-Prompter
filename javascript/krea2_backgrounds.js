@@ -134,6 +134,7 @@
             copied: "Copied.",
             copyFailed: "Could not copy.",
             loadFailed: "Background Prompter could not be loaded.",
+            draftUnavailable: "Could not read this tab’s draft. Changes won’t be saved. Copy your edits before reloading the page.",
             groupAll: "All categories",
             groupOutdoor: "Outdoor",
             groupIndoor: "Indoor",
@@ -227,6 +228,7 @@
             copied: "コピーしました。",
             copyFailed: "コピーできませんでした。",
             loadFailed: "Background Prompterを読み込めませんでした。",
+            draftUnavailable: "下書きを読み込めないため、変更は保存されません。編集内容をコピーしてからページを再読み込みしてください。",
             groupAll: "すべてのカテゴリ",
             groupOutdoor: "屋外",
             groupIndoor: "屋内",
@@ -242,7 +244,7 @@
     let lastAutoProfile = "";
     let pendingInsertRequestId = "";
     let uiLanguage = "en";
-    let hasSavedDraft = false;
+    let savedPresetId = "";
     let storedStateLoaded = false;
     let initializing = false;
     let reloading = false;
@@ -498,7 +500,8 @@
     function persistSharedSnapshot() {
         readSharedOperations();
         const shared = readSharedSnapshot();
-        if (shared === undefined) return;
+        // Do not create an empty snapshot before the tab's legacy lists can be read.
+        if (shared === undefined || (shared === null && !storedStateLoaded)) return;
         // A same-tab repair or a transient read error produces no storage event.
         if (sharedSnapshotUnreadable && shared) mergeLegacyShared(shared);
         sharedSnapshotUnreadable = false;
@@ -560,15 +563,38 @@
         }else if(state.enabledRevision.counter>0)return false;
         state.enabled=value;return true;
     }
-    function mergeStoredEnabled() {
-        try{const saved=JSON.parse(localStorage.getItem(STATE_KEY)||'null');if(validEnabledRevision(saved?.enabledRevision)&&compareEnabledRevision(saved.enabledRevision,state.enabledRevision)>0)mergeEnabled(saved.enabled,saved.enabledRevision);}catch{/* Ordinary persistence reports unavailable storage. */}
+    function readStateRecord(key) {
+        let raw;
+        try { raw = localStorage.getItem(key); }
+        catch { raw = localStorage.getItem(key); } // Retry a transient failure before using any defaults.
+        if (raw === null) return null;
+        const record = JSON.parse(raw);
+        if (!record || typeof record !== "object" || Array.isArray(record)) throw new Error("Invalid saved state");
+        return record;
+    }
+
+    function readLatestTabState() {
+        try {
+            const saved = readStateRecord(STATE_KEY);
+            if (validEnabledRevision(saved?.enabledRevision) && compareEnabledRevision(saved.enabledRevision, state.enabledRevision) > 0) {
+                mergeEnabled(saved.enabled, saved.enabledRevision);
+            }
+            return saved;
+        } catch (error) {
+            // Losing read access after startup needs the same protection as a
+            // failed initial read, including writes through a linked picker.
+            storedStateLoaded = false;
+            queryAll("[data-k2bg-draft-warning]").forEach(item => { item.hidden = false; });
+            console.warn("Background Prompter: could not read the latest tab settings", error);
+            return undefined;
+        }
     }
 
     function loadStoredState() {
         let saved = {};
         try {
-            const tabState = localStorage.getItem(STATE_KEY);
-            saved = JSON.parse(tabState || localStorage.getItem("k2bg_state_v1") || "{}") || {};
+            const tabState = readStateRecord(STATE_KEY);
+            saved = tabState ?? readStateRecord("k2bg_state_v1") ?? {};
             let preferred;
             try { preferred = localStorage.getItem(ENABLED_PREF_KEY); }
             catch { /* Keep the tab's own settings and draft. */ }
@@ -577,6 +603,7 @@
                 : preferred === "true" || (preferred !== "false" && saved.enabled === true);
             state.enabledRevision=validEnabledRevision(saved.enabledRevision)?{...saved.enabledRevision}:{counter:0,actor:'legacy'};
             state.selectedName = saved.selectedName || "";
+            savedPresetId = saved.selectedId || "";
             state.profile = ["auto", "tags-first", "natural-first"].includes(saved.profile) ? saved.profile : "auto";
             state.styleBoost = ["none", "photo", "anime"].includes(saved.styleBoost) ? saved.styleBoost : "none";
             state.styleBoostLast = state.styleBoost !== 'none' ? state.styleBoost : ['photo','anime'].includes(saved.styleBoostLast) ? saved.styleBoostLast : 'photo';
@@ -596,13 +623,14 @@
                     state.inserted[target] = inserted;
                 }
             });
-            if (saved.selectedName && typeof saved.draft === "string") {
-                hasSavedDraft = true;
+            if ((saved.selectedName || savedPresetId) && typeof saved.draft === "string") {
                 state.draft = saved.draft;
                 state.generated = saved.generated || "";
                 state.dirty = Boolean(saved.dirty);
             }
+            storedStateLoaded = true;
         } catch (error) {
+            storedStateLoaded = false;
             console.warn("Background Prompter: saved state could not be read", error);
         }
         restoreSharedState(saved);
@@ -610,13 +638,15 @@
     }
 
     function persistState() {
+        // A later successful read of Enable alone cannot recover a missed draft.
+        if (!storedStateLoaded || readLatestTabState() === undefined) return;
         try {
-            mergeStoredEnabled();
             localStorage.setItem(STATE_KEY, JSON.stringify({
                 settingsVersion: SETTINGS_VERSION,
                 enabled: state.enabled,
                 enabledRevision: state.enabledRevision,
                 selectedName: state.selectedName,
+                selectedId: state.presets.length ? selectedPreset()?.id : savedPresetId,
                 profile: state.profile,
                 styleBoost: state.styleBoost,
                 styleBoostLast: state.styleBoostLast,
@@ -805,7 +835,7 @@
     function setGeneratedDraft({ preserveSaved = false } = {}) {
         const preset = selectedPreset();
         const generated = buildPrompt(preset);
-        if (preserveSaved && hasSavedDraft && state.dirty && state.selectedName === preset?.name) {
+        if (preserveSaved && state.dirty) {
             state.generated = state.generated || generated;
             state.dirty = state.draft !== state.generated;
             return;
@@ -1082,7 +1112,7 @@
     }
 
     function setEnabled(value) {
-        mergeStoredEnabled();
+        readLatestTabState();
         state.enabled = value === true;
         state.enabledRevision={counter:Math.max(Date.now(),state.enabledRevision.counter+1),actor:instanceId};
         try {
@@ -1112,6 +1142,7 @@
                 <select data-k2bg-action="profile" aria-label="${t("outputFormat")}">${profileOptions()}</select>
             </label>
             <p class="k2bg-profile-note">${escapeHtml(profileLabel())}</p>
+            <p class="k2bg-notice" data-k2bg-draft-warning role="status"${storedStateLoaded ? " hidden" : ""}>${t("draftUnavailable")}</p>
             <label class="k2bg-field k2bg-editor-field">
                 <span>${t("outputPrompt")}</span>
                 <textarea data-k2bg-editor rows="${compact ? 6 : 9}" spellcheck="false">${escapeHtml(state.draft)}</textarea>
@@ -1543,38 +1574,94 @@
     }
 
     // Compose only the outgoing Positive argument. Both native and queued Generate use it.
+    const wrappedSubmits = new WeakSet();
+    const nativeTasks = new Set();
+    let pendingQueues = 0;
+    let insideQueueSubmit = false;
+
+    function finishQueueSubmit() {
+        if (--pendingQueues === 0) nativeTasks.clear();
+    }
+
+    function submitQueued(invoke, apply) {
+        pendingQueues++;
+        let result;
+        // Old queues delegate to queue.submit synchronously. Release this guard
+        // before awaiting any job so another click can start immediately.
+        insideQueueSubmit = true;
+        try { result = invoke(); }
+        catch (error) { finishQueueSubmit(); throw error; }
+        finally { insideQueueSubmit = false; }
+        if (typeof result?.then === "function") {
+            return Promise.resolve(result).then(apply).finally(finishQueueSubmit);
+        }
+        try { return apply(result); }
+        finally { finishQueueSubmit(); }
+    }
+
     function installGenerationPrompt() {
         if (isStandalone) return;
 
-        function wrapSubmit(owner, name, target, index) {
+        function wrapSubmit(owner, name, target, index, positive = args => args[index]) {
             const submit = owner?.[name];
-            if (typeof submit !== "function") return;
+            if (typeof submit !== "function" || wrappedSubmits.has(submit)) return;
+            const queued = owner !== window;
             owner[name] = function (...args) {
-                const input = appRoot().querySelector("#" + target + "_prompt textarea");
+                if (queued && insideQueueSubmit) return submit.apply(this, args);
                 // Gallery upscale also calls submit(), with a different argument layout.
-                const selection = typeof args[index] === "string" && args[index] === input?.value
-                    ? selectedGenerationPrompt() : null;
-                const result = submit.apply(this, args);
-                if (!selection) return result;
+                const prompt = positive(args);
+                const matches = typeof prompt === "string"
+                    && prompt === appRoot().querySelector("#" + target + "_prompt textarea")?.value;
+                const selection = matches ? selectedGenerationPrompt() : null;
+                const native = !queued && target === "txt2img" && matches && pendingQueues > 0;
                 const apply = values => {
-                    if (Array.isArray(values) && typeof values[index] === "string") {
-                        values[index] = appendSelectedPrompt(values[index], selection);
-                    }
-                    return values;
+                    if (!Array.isArray(values) || typeof values[index] !== "string") return values;
+                    // Queue OFF keeps the native task ID even when a second
+                    // extension edits Positive or the user changes it again.
+                    if (native && pendingQueues) nativeTasks.add(values[0]);
+                    if (queued && nativeTasks.delete(values[0])) return values;
+                    if (!selection) return values;
+                    const outgoing = values.slice();
+                    outgoing[index] = appendSelectedPrompt(values[index], selection);
+                    return outgoing;
                 };
+                if (queued) return submitQueued(() => submit.apply(this, args), apply);
+                const result = submit.apply(this, args);
+                if (!selection && !native) return result;
                 return typeof result?.then === "function" ? result.then(apply) : apply(result);
             };
+            wrappedSubmits.add(owner[name]);
         }
 
         wrapSubmit(window, "submit", "txt2img", 1);
         wrapSubmit(window, "submit_img2img", "img2img", 2);
-        wrapSubmit(window.forgeGenerationQueue, "submit", "txt2img", 1);
+        const queue = window.forgeGenerationQueue;
+        wrapSubmit(queue, "submit", "txt2img", 1);
+        // Both current APIs pass through submitWithSelection, which keeps
+        // the model selection separate from the original generation inputs.
+        if (typeof queue?.submitWithSelection === "function") {
+            wrapSubmit(queue, "submitWithSelection", "txt2img", 1,
+                ([count, , inputs]) => count > 1 && Array.isArray(inputs) ? inputs[1] : null);
+        } else {
+            wrapSubmit(queue, "submitSnapshot", "txt2img", 1,
+                ([count, , prompt]) => count > 1 ? prompt : null);
+        }
     }
 
     function containsPromptSegment(prompt, text) {
-        const segments = value => value.split(/[,\r\n]+/).map(part => part.trim()).filter(Boolean);
-        const selected = segments(text).join("\n");
-        return Boolean(selected) && ("\n" + segments(prompt).join("\n") + "\n").includes("\n" + selected + "\n");
+        const normalize = value => value.split(/[,\r\n]+/).map(part => part.trim()).filter(Boolean).join("\n");
+        const selected = normalize(text);
+        if (!selected) return false;
+        // Insert keeps existing whitespace on either side. Match the entire
+        // literal phrase at those boundaries, never part of a longer word.
+        const value = normalize(prompt);
+        for (let start = value.indexOf(selected); start !== -1; start = value.indexOf(selected, start + 1)) {
+            const end = start + selected.length;
+            if ((start === 0 || /\s/.test(value[start - 1])) && (end === value.length || /\s/.test(value[end]))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     function selectedGenerationPrompt() {
@@ -1760,6 +1847,9 @@
     }
 
     function broadcast(message) {
+        // An attached picker shares the host's tab key. Keep temporary edits
+        // local so a healthy peer cannot save them over an unreadable draft.
+        if (!storedStateLoaded && (message.type === "draft" || message.type === "state")) return false;
         const payload = { ...message, scope, session: hostSessionId, source: instanceId, timestamp: Date.now() };
         try {
             if (channel) channel.postMessage(payload);
@@ -1803,7 +1893,8 @@
         } else if (message.type === "state") {
             importLegacyShared(message);
             if (!sharedLoaded) return;
-            if (sameSession) {
+            // Keep a temporary draft editable until the user can copy it out.
+            if (sameSession && storedStateLoaded) {
                 if (state.presets.some((item) => item.name === message.selectedName)) state.selectedName = message.selectedName;
                 state.profile = ["auto", "tags-first", "natural-first"].includes(message.profile) ? message.profile : state.profile;
                 state.styleBoost = ["none", "photo", "anime"].includes(message.styleBoost) ? message.styleBoost : state.styleBoost;
@@ -1815,7 +1906,7 @@
             }
             persistState();
             if (state.ready) refreshAll();
-        } else if (message.type === "draft" && sameSession && message.selectedName === state.selectedName) {
+        } else if (message.type === "draft" && sameSession && storedStateLoaded && message.selectedName === state.selectedName) {
             state.generated = typeof message.generated === "string" ? message.generated : state.generated;
             state.draft = typeof message.draft === "string" ? message.draft : state.draft;
             state.dirty = Boolean(message.dirty);
@@ -1916,7 +2007,7 @@
             if (!Array.isArray(value.ids)) throw new Error("Invalid subcategory");
             for (const id of value.ids) categories.set(id, name);
         }
-        const previous = selectedPreset();
+        const previousId = state.presets.length ? selectedPreset()?.id : savedPresetId;
         state.presets = presets;
         state.totalAvailable = Number(payload.total_available) || presets.length;
         subcategoryLabels = labels;
@@ -1927,18 +2018,29 @@
             }
         }
         state.customCount = Math.min(state.customCount, presets.length);
-        if (!presets.some(item => item.name === state.selectedName)) {
-            hasSavedDraft = false;
-            const renamed = previous?.id && presets.find(item => item.id === previous.id);
-            state.selectedName = (renamed || presets[3] || presets[0]).name;
+        // Names may be reused. Older saves have only a name. A missing preset
+        // changes the generated baseline, never the user's edited draft.
+        const selected = (previousId && presets.find(item => item.id === previousId))
+            || presets.find(item => item.name === state.selectedName) || presets[3] || presets[0];
+        const selectionChanged = selected.name !== state.selectedName || (previousId && selected.id !== previousId);
+        if (selectionChanged && storedStateLoaded) {
+            // A faster peer may have saved an edit under the new name while
+            // this tab still filtered draft notifications by the old name.
+            const latest = readLatestTabState();
+            if (latest?.selectedName === selected.name && (!latest.selectedId || latest.selectedId === selected.id)
+                && typeof latest.draft === "string") {
+                state.draft = latest.draft;
+                state.dirty = Boolean(latest.dirty);
+            }
         }
-        if (!state.ready) addRecent(state.selectedName);
+        state.selectedName = selected.name;
+        if (!state.ready && storedStateLoaded) addRecent(state.selectedName);
         if (!isStandalone) {
             state.uiPreset = liveUiPresetName();
             state.checkpoint = liveCheckpointName();
         }
-        if (state.ready && state.dirty) {
-            state.generated = buildPrompt(selectedPreset());
+        if ((state.ready || selectionChanged) && state.dirty) {
+            state.generated = buildPrompt(selected);
             state.dirty = state.draft !== state.generated;
         } else {
             setGeneratedDraft({ preserveSaved: true });
@@ -1981,7 +2083,7 @@
         initializing = true;
         document.documentElement.dataset.k2bgInitialized = "loading";
         uiLanguage = detectUiLanguage();
-        if (!storedStateLoaded) { loadStoredState(); restoreLibraryView(); storedStateLoaded = true; }
+        if (!storedStateLoaded) { loadStoredState(); restoreLibraryView(); }
         else if (sharedSnapshotUnreadable) restoreSharedState({});
         try {
             await loadPresets();
